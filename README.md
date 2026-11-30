@@ -1,7 +1,45 @@
 # DriveSmart PH (Web Application)
 
 A web-based driving simulator and reviewer for Philippine traffic rules, with accounts, a MySQL database, and four AI features.
-Final project for IT 105 (Application Development and Emerging Technologies), BSIT 2B.
+Final project for IT 105 (Application Development and Emerging Technologies), BSIT 2B. Version 2.3.0.
+
+**Live app: https://drivesmart-ph.vercel.app/**
+Open the link on any phone, tablet, or computer. Nothing to install. Create an account and start practicing.
+
+| Home | Simulator menu |
+|---|---|
+| ![Home](docs/images/02-home.png) | ![Simulator menu](docs/images/03-simulator.png) |
+
+| Right-of-Way simulator | Lane Use simulator |
+|---|---|
+| ![Right-of-Way](docs/images/04-right-of-way.png) | ![Lane Use](docs/images/05-lane-use.png) |
+
+| Result with AI Coach | Review with AI explanations |
+|---|---|
+| ![Result](docs/images/06-result.png) | ![Review](docs/images/07-review.png) |
+
+| On a phone | On a phone |
+|---|---|
+| ![Phone home](docs/images/09-mobile-home.png) | ![Phone simulator](docs/images/10-mobile-simulator.png) |
+
+## Contents
+
+1. [Features](#1-features)
+2. [Use the app online](#2-use-the-app-online)
+3. [Run it on your own computer (for developers)](#3-run-it-on-your-own-computer-for-developers)
+4. [Open the local app on a phone (same Wi-Fi)](#4-open-the-local-app-on-a-phone-same-wi-fi)
+5. [Put your changes online (GitHub and Vercel)](#5-put-your-changes-online-github-and-vercel)
+6. [Project structure](#6-project-structure)
+7. [Database](#7-database)
+8. [Accounts and security](#8-accounts-and-security)
+9. [How the AI features work](#9-how-the-ai-features-work)
+10. [Simulator rules](#10-simulator-rules)
+11. [Settings in `.env`](#11-settings-in-env)
+12. [API (for reference)](#12-api-for-reference)
+13. [Tests](#13-tests)
+14. [Editing questions](#14-editing-questions)
+15. [Troubleshooting](#15-troubleshooting)
+16. [Credits](#16-credits)
 
 ## 1. Features
 
@@ -10,28 +48,44 @@ Final project for IT 105 (Application Development and Emerging Technologies), BS
 | Accounts | Sign-up (first name, last name, username, password, security question), Login, **Forgot Password**, Logout, Edit Profile (name and security question), Clear Data, Delete Account |
 | Simulator | 4 modules (Traffic Light, Pedestrian Crossing, Right-of-Way, Lane Use), 10 random questions per round, shuffled choices, a timer per question, Previous / Next, a Result screen, and a Review screen |
 | Road Signs / Traffic Rules | Searchable road signs and 13 groups of traffic rules |
-| FAQ | 20 questions and answers about accounts, the simulator, the AI features, and using the app (works before login too) |
+| FAQ | 30 questions and answers about accounts, the simulator, the AI features, and using the app (works before login too) |
 | AI 1: Adaptive Practice | Picks more questions from the topics you recently got wrong |
 | AI 2: AI Coach | Weak areas, recommended next module, Driver Readiness Level, and a "How is this computed?" guide |
 | AI 3: AI Explanation | "Explain why (AI)" for every question in the Review, always in English, whether the answer was correct, incorrect, or timed out (uses Google Gemini, with a saved cache and an offline fallback) |
 | AI 4: Ask DriveSmart | Chatbot for traffic rules and road signs |
-| Phone and responsive | Works on phones, tablets, and desktops. Can be added to the Home screen (PWA). Settings shows the address and a QR code for the phone |
+| Phone and responsive | Works on phones, tablets, and desktops. Can be added to the Home screen (PWA). Settings shows the address of the website and a QR code that opens it |
 | Login protection | 5 wrong passwords lock login, and the Log In page shows a live 5:00 countdown |
 
-## 2. What you need
+## 2. Use the app online
+
+1. Open https://drivesmart-ph.vercel.app/ in any browser (Chrome, Edge, Firefox, Safari, or Samsung Internet).
+2. Click **Create an account** and fill in the form (or log in if you already have an account).
+3. Open **Simulator**, choose a module, and answer the 10 questions of the round.
+4. Open **Review Answers** after the round and use **Explain why (AI)**. Ask **DriveSmart** anything about traffic rules and road signs.
+5. Your progress is saved in your account. Log in on any other device to continue.
+
+**Add to Home screen:** Android Chrome or Edge: menu > **Install app** (or **Add to Home screen**). iPhone Safari: **Share** > **Add to Home Screen**.
+
+Good to know: if nobody used the app for a while, the first page load can take a few seconds because the server and the database wake up. After that it is fast. You need internet to log in, play, and save progress.
+
+## 3. Run it on your own computer (for developers)
+
+You do not need this to use the app. Use it when you want to run or edit the project on your own computer.
+
+**What you need**
 
 - **Node.js 18 or newer** (https://nodejs.org, LTS)
 - **XAMPP** with **MySQL** (or any MySQL / MariaDB server)
-- A modern browser (Chrome, Edge, Firefox, Safari)
+- A modern browser
 - Optional: a free **Gemini API key** from https://aistudio.google.com (the app still works without it, using the offline fallback)
 
-## 3. Setup (first time only)
+**Setup (first time only)**
 
 1. Open the **XAMPP Control Panel** and click **Start** next to **MySQL**.
 2. Open a terminal inside this folder (in File Explorer type `cmd` in the address bar and press Enter).
 3. Install the packages: `npm install`
 4. Copy `.env.example` to `.env` (Windows: `copy .env.example .env`) and open it in Notepad.
-   - Put your Gemini key in `LLM_API_KEY=`. Leave it as is to use the offline fallback.
+   - Put your Gemini key in `LLM_API_KEY=`. Leave it empty to use the offline fallback.
    - The database values already match the XAMPP default (user `root`, empty password).
 5. Start the app: `npm start`
 6. Open http://localhost:3000
@@ -40,38 +94,59 @@ The server creates the database (`drivesmart_ph`), all tables, and loads the que
 
 Next time you only need steps 1, 2 and 5.
 
-## 4. Use it on a phone
+## 4. Open the local app on a phone (same Wi-Fi)
 
-A phone cannot open `localhost` (on a phone that means the phone itself). The phone has to open the **network address of the computer** that runs the app.
+This section is only for the app that runs on your own computer. The online app opens on any phone with its link.
 
-1. Start the app (`npm start`). Keep the black window open.
+A phone cannot open `localhost` (on a phone that means the phone itself). It has to open the **network address of the computer**.
+
+1. Start the app (`npm start`) and keep the black window open.
 2. Connect the phone and the computer to the **same Wi-Fi** (not mobile data).
-3. `npm start` prints the addresses, for example `Phone : http://192.168.1.5:3000 (Wi-Fi - try this one first)`. Open that address in the phone browser. You can also open **Settings > Use on your phone** in the app on the computer and scan the QR code.
-4. Type `http://` at the front of the address. If the browser says the site is not secure, choose to continue (it is your own computer).
+3. `npm start` prints the addresses, for example `Phone : http://192.168.1.5:3000 (Wi-Fi - try this one first)`. Open that address in the phone browser, or open **Settings > Use on your phone** and scan the QR code.
 
-**If the phone cannot open it** (the most common reasons):
+If the phone cannot open it, the usual causes are the Windows Firewall (right-click **allow-phone-access.bat** and choose **Run as administrator**, once), a wrong or virtual address (use the one marked "try this one first"), mobile data or a different Wi-Fi, a Wi-Fi that blocks devices from seeing each other (use the phone's hotspot), or a server that is not running.
 
-| Cause | Fix |
+## 5. Put your changes online (GitHub and Vercel)
+
+The live app is deployed from the GitHub repository. Vercel hosts the website and the API, and a hosted MySQL-compatible database (TiDB Cloud Starter) stores the data. Vercel does not run MySQL.
+
+**Update the live app (when the app is already deployed)**
+
+1. In the GitHub repository, upload or edit the changed files (**Add file > Upload files**, then **Commit changes**).
+2. Vercel deploys again by itself. Open the project in Vercel > **Deployments** and wait for **Ready** (about 1 to 2 minutes).
+3. Open the live link and press `Ctrl + F5` to see the new version.
+
+**First deployment (new Vercel project)**
+
+1. Push this folder to a GitHub repository (do not upload `.env` or `node_modules`; `.gitignore` already skips them).
+2. Create a **Starter** cluster on https://tidbcloud.com. Click **Connect**, set Connection Type to **Public**, click **Generate Password**, and copy the host, port (`4000`), user (with its prefix), and password.
+3. On https://vercel.com, click **Add New > Project** and import the repository. Leave the framework and build settings as detected.
+4. Add these environment variables, then click **Deploy**:
+
+| Name | Value |
 |---|---|
-| Windows Firewall blocks the connection | In this folder, right-click **allow-phone-access.bat** and choose **Run as administrator** (it adds one firewall rule for port 3000). Run it once. If you changed `PORT`, edit the number inside the file first |
-| Wrong address | Computers with XAMPP, VirtualBox, or WSL have extra "virtual" addresses. Use the one marked "try this one first", or the one that starts with `192.168.` that belongs to Wi-Fi. `ipconfig` shows it as "IPv4 Address" under "Wireless LAN adapter Wi-Fi" |
-| Phone is on mobile data or on a different Wi-Fi | Join the same Wi-Fi as the computer |
-| The Wi-Fi blocks devices from seeing each other (common in schools and public places) | Turn on the phone's **hotspot** and connect the computer to it (or use the Windows **Mobile hotspot** and connect the phone to the computer). Run `npm start` again and use the new address |
-| The server is not running | Run `npm start` again and keep the window open |
+| `DB_HOST` | host from TiDB |
+| `DB_PORT` | `4000` |
+| `DB_USER` | user from TiDB (with the prefix, for example `abc123.root`) |
+| `DB_PASSWORD` | password from TiDB |
+| `DB_NAME` | `test` |
+| `DB_SSL` | `true` |
+| `LLM_API_KEY` | your Gemini API key (optional) |
 
-**Add to Home screen:** in the phone browser menu choose **Add to Home screen**. A full app install needs HTTPS, so on a local network it is added as a shortcut.
+HTTPS cookies and the proxy setting are turned on automatically on Vercel. The tables and the questions are created by the app on the first request. After you change an environment variable, redeploy (Deployments > the three dots > **Redeploy**). The full guide, with troubleshooting, is in **`docs/DEPLOY-VERCEL.md`**.
 
-**People on other networks:** while the app runs on one computer, only devices on the same Wi-Fi can open it. For everyone else to open it from anywhere, the app has to be hosted online (see section 14).
-
-## 5. Project structure
+## 6. Project structure
 
 ```
-server.js              Starts the web server, security headers, and routes
-allow-phone-access.bat Windows helper: allows phones on the same Wi-Fi through the firewall
+server.js              Express app (exported for Vercel; npm start runs it locally)
+vercel.json            Security headers for the static files on Vercel
+.vercelignore          Files that Vercel does not need
+.gitignore             Keeps .env and node_modules out of GitHub
+allow-phone-access.bat Windows helper for the LOCAL app: allows phones on the same Wi-Fi through the firewall
 server/
   config.js            Reads the .env settings
-  db.js                MySQL connection, creates tables, loads questions
-  auth.js              Sign-up, login, sessions, password hashing, rate limits
+  db.js                MySQL connection (SSL for cloud databases), creates tables, loads questions
+  auth.js              Sign-up, login, sessions, password hashing, login locks (saved in the database)
   quiz.js              Rounds, answers, results, review, AI explanation, chatbot, progress
   coach.js             All AI Coach and Adaptive Practice formulas
   knowledge.js         Built-in explanations (offline fallback)
@@ -79,20 +154,24 @@ server/
 database/
   schema.sql           The database tables (for phpMyAdmin or reference)
   questions.json       The simulator questions (loaded into the database)
-public/                What the browser loads
-  index.html, css/, img/, icons/, manifest.webmanifest, sw.js
+public/                What the browser loads (Vercel serves this folder directly)
+  index.html, css/, img/, icons/, fonts/, manifest.webmanifest, sw.js
   js/core.js           Shared helpers (server calls, dialogs, routing)
   js/auth.js           Login, Sign-up, Forgot Password, Edit Profile screens
-  js/sim.js            Simulator round, timer, Result, Review
+  js/sim.js            Simulator round, timer, scenes and animations, Result, Review
   js/pages.js          Home, Simulator menu, Road Signs, Rules, FAQ, Settings, Profile, formulas
   js/chat.js, ai.js    Ask DriveSmart chatbot
   js/content.js        Help, Privacy Policy, Terms, About text, and the FAQ
   js/data.js           Road signs and traffic rules
 test/                  coach.test.js (formulas) and api.test.js (server + database)
-docs/screenshots/      Mobile, tablet, and desktop screenshots
+docs/
+  DEPLOY-VERCEL.md     Step-by-step guide for GitHub, TiDB Cloud, and Vercel
+  images/              Screenshots used in this README
 ```
 
-## 6. Database (MySQL)
+## 7. Database
+
+The app uses MySQL (XAMPP on your computer, TiDB Cloud Starter online). It creates everything by itself.
 
 | Table | What it stores |
 |---|---|
@@ -103,22 +182,24 @@ docs/screenshots/      Mobile, tablet, and desktop screenshots
 | `round_questions` | which questions were given in a round, and the order of the shuffled choices |
 | `answers` | every answer: choice, correct or not, timed out or not, seconds used. The AI Coach is calculated from this table |
 | `ai_explanations` | saved AI explanations so the same question and answer is not asked twice |
+| `login_locks` | counters for wrong passwords (and wrong security answers), so the lock works on every server |
+| `app_meta` | small internal flags (for example, that old saved explanations were cleaned once) |
 
 Relations: `users` 1 to many `rounds`, `rounds` 1 to many `round_questions` and `answers`, `questions` 1 to many `round_questions`. Deleting a user also deletes their sessions, rounds, and answers (foreign keys with `ON DELETE CASCADE`).
 
-To look at the data: open http://localhost/phpmyadmin and choose `drivesmart_ph`.
+To look at the data locally: open http://localhost/phpmyadmin and choose `drivesmart_ph`. Online: use the **SQL Editor** of your TiDB Cloud cluster.
 
-## 7. Accounts and security
+## 8. Accounts and security
 
 - Passwords are never saved. Only a salted **scrypt** hash is stored (built into Node.js, no extra package).
 - **Forgot Password** uses a security question: username, then the security answer, then a new password. The answer is saved only as a hash and is not case sensitive. 5 wrong answers lock the reset for 15 minutes, and a successful reset logs the account out on every device. (No email service is needed. Accounts created before this feature can set a question in Profile > Edit Profile.)
-- Login uses a random session token in an **HttpOnly, SameSite=Lax** cookie. Only its SHA-256 hash is stored. Sessions expire after 7 days.
-- 5 wrong passwords for the same username and device lock login for 5 minutes. Sign-up, chat, and explanations are also rate limited.
+- Login uses a random session token in an **HttpOnly, SameSite=Lax** cookie (and **Secure** on HTTPS). Only its SHA-256 hash is stored. Sessions expire after 7 days.
+- 5 wrong passwords for the same username and device lock login for 5 minutes, with a live countdown on the Log In page. The counters are kept in the database, so the lock also works when the app runs on several servers. Sign-up, chat, and explanations are also rate limited.
 - The server decides if an answer is correct. The correct answer is never sent to the browser during a round, only after the round is finished (Review).
-- All SQL uses prepared statements. User text is escaped before it is shown. A Content-Security-Policy and other security headers are set.
-- Keep your `.env` private. It is listed in `.gitignore`.
+- All SQL uses prepared statements. User text is escaped before it is shown. A Content-Security-Policy and other security headers are set (by Express locally, by `vercel.json` for the static files on Vercel).
+- Keep your `.env` and your API keys private. `.env` is listed in `.gitignore`. On Vercel, secrets are saved as Environment Variables, not in the code.
 
-## 8. How the AI Coach works
+## 9. How the AI features work
 
 All formulas are in `server/coach.js`. Only the most recent answers count, so progress shows up.
 
@@ -134,7 +215,7 @@ All formulas are in `server/coach.js`. Only the most recent answers count, so pr
 
 Adaptive Practice and the AI Coach are rule-based statistics, not machine learning. Explain why and Ask DriveSmart use a generative AI model. Example: 38 correct out of the last 50 answers is 76%, so the level is Improving.
 
-## 9. Simulator rules
+## 10. Simulator rules
 
 - 10 questions per round, picked at random with Adaptive Practice weights. The choices are shuffled, and the position of the correct answer is balanced (about the same number of A, B, C, D, never the same letter twice in a row).
 - **Every question has its own countdown timer** (20 seconds by default, change `QUESTION_SECONDS`). The time does not carry over to the next question. When time runs out the question counts as incorrect.
@@ -142,7 +223,9 @@ Adaptive Practice and the AI Coach are rule-based statistics, not machine learni
 - Previous / Next and the numbered buttons let you look at earlier answers. They are view-only. The timer pauses while you look back.
 - After the last question, the Result screen opens. **Review Answers** shows the correct answer and an **Explain why (AI)** button for every question.
 
-## 10. Settings in `.env`
+## 11. Settings in `.env`
+
+Locally these are in the `.env` file. On Vercel they are the **Environment Variables** of the project.
 
 | Name | Meaning | Default |
 |---|---|---|
@@ -151,12 +234,13 @@ Adaptive Practice and the AI Coach are rule-based statistics, not machine learni
 | `DB_HOST`, `DB_PORT` | MySQL address | `127.0.0.1`, `3306` |
 | `DB_USER`, `DB_PASSWORD` | MySQL login | `root`, empty |
 | `DB_NAME` | Database name | `drivesmart_ph` |
-| `PORT` | Web server port | `3000` |
-| `HOST` | `0.0.0.0` lets phones on the same Wi-Fi connect. `127.0.0.1` allows this computer only | `0.0.0.0` |
+| `DB_SSL` | `true` for cloud databases such as TiDB Cloud (encrypted connection) | `false` |
+| `PORT` | Web server port (local only) | `3000` |
+| `HOST` | `0.0.0.0` lets phones on the same Wi-Fi connect. `127.0.0.1` allows this computer only (local only) | `0.0.0.0` |
 | `QUESTION_SECONDS` | Seconds per question (5 to 120) | `20` |
-| `COOKIE_SECURE`, `TRUST_PROXY` | Set to `true` only when hosted online with HTTPS | off |
+| `COOKIE_SECURE`, `TRUST_PROXY` | Turned on automatically on Vercel. Set to `true` only on another host with HTTPS | off |
 
-## 11. API (for reference)
+## 12. API (for reference)
 
 | Method and path | Purpose |
 |---|---|
@@ -174,25 +258,33 @@ Adaptive Practice and the AI Coach are rule-based statistics, not machine learni
 | `GET /api/quiz/:id/review` | Correct answers (only after finishing) |
 | `POST /api/quiz/:id/explain` | Explain why (AI) |
 | `POST /api/chat` | Ask DriveSmart |
-| `GET /api/health`, `GET /api/server-info` | Status, phone addresses and QR codes |
+| `GET /api/health`, `GET /api/server-info` | Status, and the address with a QR code (the website link when online, the Wi-Fi addresses when run locally) |
 
-## 12. Tests
+## 13. Tests
 
 - `npm test` checks the AI Coach formulas.
-- `npm run test:api` checks accounts, rounds, answers, review, and the database (start the server first).
+- `npm run test:api` checks accounts, rounds, answers, review, security rules, and the database (90 checks). Start the server first (`npm start`).
 - `npm run test-ai` checks your Gemini key, model, and internet connection.
 
-## 13. Editing questions
+## 14. Editing questions
 
-Add or change a question in `database/questions.json` (module, category, question, options, answer) and restart the server. New questions are added to the database automatically. To change or hide an existing question, edit the `questions` table in phpMyAdmin (`is_active = 0` hides it).
-
-## 14. Putting it online (Vercel)
-
-The app is ready for **Vercel** (Express app in `server.js`, static files in `public/`). It needs a hosted MySQL database, because Vercel does not run MySQL. The full step-by-step guide is in **`docs/DEPLOY-VERCEL.md`**.
-
-Short version: push the folder to GitHub, create a free **TiDB Cloud Starter** database, import the repository in Vercel, add the environment variables (`DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DB_SSL=true`, `LLM_API_KEY`), and click **Deploy**. HTTPS cookies and the proxy setting are turned on automatically on Vercel. The tables and questions are created by the app on the first request.
+Add or change a question in `database/questions.json` (module, category, question, options, answer) and restart the server. New questions are added to the database automatically. To change or hide an existing question, edit the `questions` table in phpMyAdmin or the TiDB SQL Editor (`is_active = 0` hides it). After you push the change to GitHub, Vercel deploys it again and new questions are added to the online database automatically.
 
 ## 15. Troubleshooting
+
+**Online app**
+
+| Problem | What to do |
+|---|---|
+| "The database is not reachable right now" | Check `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, and that `DB_SSL` is `true` in Vercel > Settings > Environment Variables. Then redeploy |
+| `Access denied for user` | `DB_USER` must include the TiDB prefix (for example `abc123.root`). Generate a new password in TiDB and update `DB_PASSWORD` |
+| `Unknown database` | Set `DB_NAME` to `test`, or create the database in the TiDB SQL Editor |
+| The AI shows "Offline mode" | Add `LLM_API_KEY` in Vercel > Environment Variables and redeploy |
+| The page is slow the first time | The server and database are waking up. Wait a few seconds |
+| Old design after an update | Press `Ctrl + F5` (or close and reopen the installed app) |
+| Something fails on the live app | Open Vercel > your project > **Logs** and read the red lines |
+
+**On your own computer**
 
 | Problem | What to do |
 |---|---|
@@ -200,9 +292,19 @@ Short version: push the folder to GitHub, create a free **TiDB Cloud Starter** d
 | `port 3000 already in use` | Change `PORT` in `.env`, or close the other program |
 | The AI shows "Offline mode" | Check `LLM_API_KEY`, then run `npm run test-ai` |
 | AI error 503 | Google is busy. The server tries other models by itself. Wait a few minutes |
-| Phone cannot open the page | See section 4: same Wi-Fi, correct address (not localhost), run `allow-phone-access.bat` as administrator, server still running |
-| Old page after updating files | Press `Ctrl + F5` |
+| Phone cannot open the local page | See section 4: same Wi-Fi, correct address (not localhost), run `allow-phone-access.bat` as administrator, server still running |
 
 ## 16. Credits
 
-Font: Plus Jakarta Sans (SIL Open Font License, in `public/fonts/`). AI: Google Gemini API.
+Developed by (BSIT 2B):
+
+- Alvarez, Aaron A.
+- Barena, Barbie Jane O.
+- Bonum, Zainth Drika D.
+- Getomo, John Joshua G.
+- Villareal, Sherish D.
+
+Instructor: Ronalyn B. Furio
+Course: IT 105 - Application Development and Emerging Technologies
+
+Font: Plus Jakarta Sans (SIL Open Font License, in `public/fonts/`). AI: Google Gemini API. Hosting: Vercel. Database online: TiDB Cloud Starter.

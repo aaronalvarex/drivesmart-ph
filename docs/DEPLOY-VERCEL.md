@@ -1,5 +1,7 @@
 # Deploy DriveSmart PH on Vercel (simple steps)
 
+Live app: https://drivesmart-ph.vercel.app
+
 The app is a Node.js + Express app with a MySQL database. Vercel hosts the app (the website and the `/api` server).
 Vercel does **not** host MySQL, so the database is created separately (free) in **TiDB Cloud Starter**, which is MySQL-compatible.
 
@@ -23,8 +25,8 @@ Vercel does **not** host MySQL, so the database is created separately (free) in 
 ## Step 2. Create the online database (TiDB Cloud Starter)
 1. Sign in at https://tidbcloud.com and create a **Starter** cluster (free). Choose a region close to the Philippines (for example AWS Singapore).
 2. Open the cluster and click **Connect**. Generate the password and copy: **Host**, **Port** (4000), **User** (looks like `abc123.root`), **Password**.
-3. Open **SQL Editor** and run: `CREATE DATABASE IF NOT EXISTS drivesmart_ph;`
-   You do not need to import anything. The app creates the tables and the questions by itself on the first request.
+3. You can use the database that already exists, named `test`. You do not need to create or import anything. The app creates the tables and the questions by itself on the first request.
+   (To use your own name instead, open **SQL Editor**, run `CREATE DATABASE IF NOT EXISTS drivesmart_ph;`, and set `DB_NAME` to `drivesmart_ph`.)
 
 ## Step 3. Import the project in Vercel
 1. Go to https://vercel.com/new and import your GitHub repository.
@@ -37,7 +39,7 @@ Vercel does **not** host MySQL, so the database is created separately (free) in 
 | `DB_PORT` | `4000` |
 | `DB_USER` | the TiDB user (with the prefix, for example `abc123.root`) |
 | `DB_PASSWORD` | the TiDB password |
-| `DB_NAME` | `drivesmart_ph` |
+| `DB_NAME` | `test` (or `drivesmart_ph` if you created it) |
 | `DB_SSL` | `true` |
 | `LLM_API_KEY` | your Gemini API key (optional) |
 
@@ -62,7 +64,7 @@ Open **Vercel > your project > Logs** (Runtime Logs) and look at the red lines.
 |---|---|
 | "The database is not reachable right now" | Check `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, and that `DB_SSL` is `true`. Redeploy after changing a variable |
 | `Access denied for user` | The `DB_USER` must include the TiDB prefix (for example `abc123.root`). Re-generate the password and update `DB_PASSWORD` |
-| `Unknown database` | Run `CREATE DATABASE drivesmart_ph;` in the TiDB SQL Editor, then reload |
+| `Unknown database` | Set `DB_NAME` to `test`, or run `CREATE DATABASE drivesmart_ph;` in the TiDB SQL Editor, then redeploy |
 | AI shows "Offline" | Add `LLM_API_KEY` in the environment variables and redeploy |
 | Old design after an update | Press `Ctrl + F5` (or close and reopen the installed app) |
 

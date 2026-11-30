@@ -39,7 +39,7 @@ DriveSmart PH includes four AI features:
 - Ask DriveSmart: Click the "Ask DriveSmart" button at the top to ask about Philippine traffic rules or road signs. You can also click "Ask AI" on any road sign card. If the AI is not available, the chatbot searches the app's own Traffic Rules and Road Signs.
 
 9. USING THE APP ON YOUR PHONE
-DriveSmart PH works in a phone browser and adjusts to any screen size. A phone cannot open "localhost". Make sure the phone is on the same Wi-Fi as the computer that runs the app, then open the address shown in Settings > Use on your phone (or scan its QR code). If the phone cannot open it, run allow-phone-access.bat as administrator on the computer, make sure the server is still running, or use your phone's hotspot. You can also use your browser menu > Add to Home screen to open it like an app.`],
+DriveSmart PH is a website. Open https://drivesmart-ph.vercel.app in the browser of any phone, tablet, or computer. You do not need to install anything and you can use mobile data or Wi-Fi. Log in with the same account on any device and your progress will be there. To open it like an app, use your browser menu > Add to Home screen (or Install app). In Settings > Use on your phone you can also scan a QR code that opens the app.`],
 
   privacy: ["Privacy Policy", `DriveSmart PH was built as an academic project. This policy explains what information the app saves and how it is used.
 
@@ -59,7 +59,7 @@ On your device only:
 • A login cookie that keeps you signed in for up to 7 days. It is not used for tracking.
 
 WHERE IT IS STORED
-Your account and progress are stored in the database (MySQL) of this project. They are not sold or shared with any third party. They are used only to log you in, save your progress, choose practice questions, and compute your AI Coach results.
+Your account and progress are stored in the online database (MySQL-compatible) of this project, and the website is hosted on Vercel. They are not sold or shared with any third party. They are used only to log you in, save your progress, choose practice questions, and compute your AI Coach results.
 
 AI FEATURES AND YOUR DATA
 Adaptive Practice, the AI Coach, and the Driver Readiness Level are calculated by the app's own server from your saved answers. Nothing is sent to an AI service for these.
@@ -103,7 +103,8 @@ The Explain why (AI) and Ask DriveSmart features use artificial intelligence to 
 The Adaptive Practice, AI Coach, and Driver Readiness Level are based only on your answers inside this app. They are not an official assessment of your driving ability or readiness for a license exam.`],
 
   about: ["About DriveSmart PH", `DriveSmart PH
-Version 2.2.0
+Version 2.3.0
+Online: https://drivesmart-ph.vercel.app
 
 DriveSmart PH is a web-based driving simulator and reviewer application designed to help users practice and understand Philippine traffic rules — including traffic lights, pedestrian crossings, right-of-way situations, lane use, road signs, and general traffic regulations.
 
@@ -136,6 +137,8 @@ window.FAQ = [
     { q: "What is the security question for?", a: "It is only used to reset your password. Your answer is not case sensitive and it is saved as a hash, so the app cannot read it. You can change it in Profile > Edit Profile (you need your current password)." },
     { q: "Why can't I log in?", a: "Check your username and password. Passwords are case sensitive. After 5 wrong passwords, login is locked for 5 minutes. If you forgot the password, use \"Forgot password?\" on the Log In page." },
     { q: "Can I change my username?", a: "No. The username is your login name and it cannot be changed. You can change your first name and last name in Profile > Edit Profile." },
+    { q: "Will my progress follow me to another device?", a: "Yes. Your account and scores are saved online. Log in with the same username and password on any phone, tablet, or computer, and your progress will be there." },
+    { q: "Why was I logged out?", a: "You stay logged in for up to 7 days on a device. You are also logged out after you press Log Out, after you reset your password, or if you clear your browser data. Just log in again. Your progress is not lost." },
     { q: "What is the difference between Clear Data and Delete Account?", a: "Clear Data deletes all your rounds, scores, and answers, so your Driver Readiness and AI Coach start over. Your account stays. Delete Account permanently deletes your account and everything linked to it. It cannot be undone." }
   ] },
   { cat: "Simulator", items: [
@@ -149,15 +152,21 @@ window.FAQ = [
   { cat: "AI features", items: [
     { q: "What is Adaptive Practice?", a: "The app looks at your recent answers and gives you more questions from the topics you missed, plus topics you have not tried yet. In the Simulator menu, a \"Focus\" tag shows the topics that need practice." },
     { q: "What is \"Explain why (AI)\" and where do I find it?", a: "It is a button in Review Answers, shown after you finish a round. Every question has one, whether your answer was right or wrong. It asks an AI model to explain the correct action in simple words." },
-    { q: "Why does the app say \"Offline mode\"?", a: "The AI service is not connected (no key, no internet, or it is busy). The app then shows a built-in explanation, and the chatbot searches the app's own Traffic Rules and Road Signs. Adaptive Practice and the AI Coach still work." },
+    { q: "Why does the app say \"Offline mode\"?", a: "The AI service could not answer right now (it is not connected, your internet is slow, or the service is busy). The app then shows a built-in explanation, and the chatbot searches the app's own Traffic Rules and Road Signs. Adaptive Practice and the AI Coach still work." },
     { q: "Can I trust the AI's answers?", a: "AI can make mistakes. Use it as a study aid and always confirm with official LTO materials and licensed instructors." }
   ] },
   { cat: "Using the app", items: [
-    { q: "Can I use DriveSmart PH on my phone?", a: "Yes. The app adjusts to any screen size. Put the phone and the computer that runs the app on the same Wi-Fi, then open Settings > Use on your phone and scan the QR code." },
-    { q: "My phone cannot open the app. What should I do?", a: "Do not use localhost on the phone. Open the computer's network address shown in Settings > Use on your phone (or printed by npm start), and make sure the phone and the computer use the same Wi-Fi. If it still does not open, right-click allow-phone-access.bat in the project folder and choose Run as administrator, check that the server is still running, and try the phone's hotspot if the Wi-Fi blocks devices from seeing each other." },
-    { q: "Can other people open the app from their own phones and places?", a: "Only people on the same Wi-Fi can open it while it runs on one computer. To let anyone open it from anywhere, the app has to be hosted online." },
-    { q: "How do I install it like an app?", a: "In your phone browser menu, choose \"Add to Home screen\" (or \"Install app\" if your browser offers it). A full app install needs HTTPS, so on a local network it is added as a shortcut." },
-    { q: "What information does the app save?", a: "Your first and last name, username, a hash of your password and security answer, and your rounds and answers (the choice you picked, correct or not, and seconds used). See Settings > Privacy Policy." },
+    { q: "Do I need to install anything?", a: "No. DriveSmart PH is a website. Open https://drivesmart-ph.vercel.app in your browser, create an account, and start practicing. Installing it like an app is optional." },
+    { q: "Can I use DriveSmart PH on my phone?", a: "Yes. The app adjusts to any screen size. Open the link in your phone browser on Wi-Fi or mobile data. You can also scan the QR code in Settings > Use on your phone." },
+    { q: "Which browsers and devices work?", a: "Any phone, tablet, or computer with a recent browser: Chrome, Edge, Firefox, Safari, or Samsung Internet. If something looks broken, update your browser and refresh the page." },
+    { q: "My phone cannot open the app. What should I do?", a: "Check that you typed the link correctly (https://drivesmart-ph.vercel.app) and that you have internet or mobile data. Refresh the page, or try another browser such as Chrome or Safari. Some school or public Wi-Fi blocks websites, so try your mobile data. If the page looks old, press Ctrl + F5 on a computer or clear the browser data on a phone." },
+    { q: "Can other people open the app from their own phones and places?", a: "Yes. Anyone with the link and an internet connection can open it from anywhere. Each person creates their own account, and progress is saved separately for each account." },
+    { q: "Why is the first page load slow sometimes?", a: "If nobody used the app for a while, the server and the database may need a few seconds to wake up. Wait a moment, then it works normally." },
+    { q: "How do I install it like an app?", a: "On Android Chrome or Edge, open the browser menu and choose \"Install app\" or \"Add to Home screen\". On iPhone Safari, tap Share, then \"Add to Home Screen\". It then opens in its own window like a normal app." },
+    { q: "Can I use the app offline?", a: "Not fully. An installed app can open without internet, but you need internet to log in, play rounds, and save your progress." },
+    { q: "Is the app free? Does it use a lot of mobile data?", a: "DriveSmart PH is free to use. The first visit downloads the app files (images and fonts). They are stored on your device, so later visits use much less data." },
+    { q: "What information does the app save?", a: "Your first and last name, username, a hash of your password and security answer, and your rounds and answers (the choice you picked, correct or not, and seconds used). They are stored in the app's online database. See Settings > Privacy Policy." },
+    { q: "Is my data safe?", a: "Your password and security answer are saved only as salted hashes, so the app cannot read them. Login is locked for 5 minutes after 5 wrong passwords. Never share your password, and do not type personal information in the chatbot." },
     { q: "Does the AI see my name or my scores?", a: "No. Only the question, your answer, the correct answer, or the message you type in the chatbot is sent to the AI service. Please do not type personal information in the chatbot." }
   ] }
 ];

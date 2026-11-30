@@ -1,0 +1,57 @@
+DRIVESMART PH (WEB) - HOW TO RUN IT ON YOUR OWN COMPUTER
+
+The app is already online: https://drivesmart-ph.vercel.app
+You only need the steps below if you want to run or edit the project on your own computer (for developers).
+
+WHAT YOU NEED
+Node.js (LTS) and XAMPP (MySQL). A Gemini API key is optional but recommended.
+
+FIRST TIME ONLY
+1. Extract the zip file and open the "DriveSmartPH-WebApp" folder.
+2. Open the XAMPP Control Panel and click START next to MySQL.
+3. In the File Explorer address bar (inside the folder), type  cmd  and press Enter.
+4. Type:  npm install
+5. Type:  copy .env.example .env
+6. Type:  notepad .env
+   - Put your own Gemini key after  LLM_API_KEY=   (no quotes, no spaces).
+   - If you have no key, leave it empty. The app still works (the AI uses offline mode).
+   - Do not change the DB_ lines when you use XAMPP (user root, no password).
+   - Save (Ctrl + S) and close.
+7. Type:  npm start
+8. Open the browser at: http://localhost:3000
+
+NEXT TIME
+- START MySQL in XAMPP, open cmd in the folder, then run  npm start
+
+DATABASE
+- The app creates the database (drivesmart_ph), the tables, and the questions by itself.
+- To look at the data: http://localhost/phpmyadmin  -> choose drivesmart_ph
+
+OPENING THE LOCAL APP FROM A PHONE (same Wi-Fi only)
+- A phone cannot open "localhost". It needs the address of the computer (for example http://192.168.1.5:3000).
+- The phone and the computer must be on the same Wi-Fi (not mobile data).
+- After npm start, the window shows "Phone : http://192.168.x.x:3000". Open it on the phone.
+  If there are several addresses, use the one marked "try this one first".
+- You can also open Settings > Use on your phone and scan the QR code.
+- If it does not open:
+  1. Right-click  allow-phone-access.bat  in the folder and choose "Run as administrator" (once). This is the most common fix (Windows Firewall).
+  2. Make sure the npm start window is still open.
+  3. Type  http://  in front of the address.
+  4. If the Wi-Fi (school or public) blocks devices from seeing each other, turn on your phone's hotspot,
+     connect the computer to it, run npm start again, and use the new address.
+- To let people on other networks use the app, use the online link above (hosted on Vercel).
+
+PUTTING YOUR CHANGES ONLINE
+- The online app is deployed from GitHub. When files are updated in the GitHub repository, Vercel deploys them again by itself.
+- Full steps: see docs/DEPLOY-VERCEL.md
+
+PROBLEMS
+- "Cannot connect to MySQL"   -> START MySQL in XAMPP.
+- "port 3000 already in use"  -> Change PORT in .env (for example 3001). If you changed PORT, also change the number in allow-phone-access.bat.
+- The AI still shows Offline mode -> Type  npm run test-ai  to see the reason.
+
+WARNING
+- DO NOT include the .env file or your API key in any zip or repository that you share or upload.
+- If the key was shared by mistake, create a new one at aistudio.google.com.
+
+More details: see README.md
