@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DriveSmart PH</title>
+  <meta name="description" content="Practice Philippine traffic rules and safe driving with AI-powered coaching.">
+  <meta name="theme-color" content="#0052CC">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="DriveSmart">
+  <link rel="preload" href="fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/plus-jakarta-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+  <header id="topbar" class="topbar hidden">
+    <a class="brand" href="#/home"><img src="img/splash_logo.png" alt="" class="brand-logo"><span>DriveSmart <b>PH</b></span></a>
+    <nav id="nav" class="nav" aria-label="Main">
+      <a href="#/home" data-nav="home"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg><span>Home</span></a>
+      <a href="#/faq" data-nav="faq"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17h.01"/></svg><span>FAQ</span></a>
+      <a href="#/settings" data-nav="settings"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9"/><path d="M17 6h3"/><circle cx="15" cy="6" r="2"/><path d="M4 12h3"/><path d="M11 12h9"/><circle cx="9" cy="12" r="2"/><path d="M4 18h9"/><path d="M17 18h3"/><circle cx="15" cy="18" r="2"/></svg><span>Settings</span></a>
+      <a href="#/profile" data-nav="profile"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span>Profile</span></a>
+    </nav>
+    <button id="chatToggle" class="btn-ai" type="button" aria-label="Ask DriveSmart"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span class="btn-ai-text">Ask DriveSmart</span></button>
+  </header>
+
+  <main id="app" class="app" tabindex="-1"></main>
+
+  <aside id="chat" class="chat hidden" aria-label="Ask DriveSmart chatbot">
+    <div class="chat-head">
+      <div><strong>Ask DriveSmart</strong><div class="chat-sub" id="chatStatus">AI assistant for Philippine traffic rules</div></div>
+      <button id="chatClose" type="button" class="icon-btn" aria-label="Close chat"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div id="chatLog" class="chat-log" aria-live="polite"></div>
+    <div id="chatChips" class="chat-chips"></div>
+    <div class="chat-input">
+      <input id="chatText" type="text" maxlength="500" placeholder="Ask about traffic rules or road signs..." autocomplete="off">
+      <button id="chatSend" type="button" class="btn-primary">Send</button>
+    </div>
+    <div class="chat-note">AI answers are a study aid, not legal advice. Check official LTO rules.</div>
+  </aside>
+
+  <div id="modal" class="modal hidden"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><strong id="modalTitle"></strong><button id="modalClose" class="icon-btn" type="button" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="modalBody" class="modal-body"></div></div></div>
+
+  <div id="dialog" class="modal dlg hidden"><div class="modal-card dlg-card" role="alertdialog" aria-modal="true" aria-labelledby="dlgTitle" aria-describedby="dlgMsg">
+    <h3 id="dlgTitle"></h3><p id="dlgMsg"></p>
+    <div class="dlg-actions"><button id="dlgCancel" class="btn-secondary" type="button">Cancel</button><button id="dlgOk" class="btn-primary" type="button">OK</button></div>
+  </div></div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <noscript><p style="padding:20px;font-family:sans-serif">DriveSmart PH needs JavaScript. Please turn it on in your browser.</p></noscript>
+
+  <script src="js/data.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/sim.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
