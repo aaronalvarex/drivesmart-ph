@@ -1,0 +1,1555 @@
+[
+ {
+  "module": "traffic-light",
+  "category": "RED",
+  "question": "You approach an intersection and the traffic light is RED. What should you do?",
+  "options": [
+   "STOP",
+   "SLOW DOWN",
+   "GO"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "traffic-light",
+  "category": "RED",
+  "question": "The traffic light is RED and you are approaching the marked stop line. What should you do?",
+  "options": [
+   "STOP",
+   "SLOW DOWN",
+   "GO"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "traffic-light",
+  "category": "RED",
+  "question": "You are driving toward a RED traffic signal. What is the proper action?",
+  "options": [
+   "STOP",
+   "SLOW DOWN",
+   "GO WITH CAUTION"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "traffic-light",
+  "category": "RED",
+  "question": "A RED signal is displayed at the intersection ahead. What should you do?",
+  "options": [
+   "STOP",
+   "GO",
+   "SLOW DOWN"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "traffic-light",
+  "category": "RED",
+  "question": "You reach an intersection while the traffic light is RED. What should you do before proceeding?",
+  "options": [
+   "STOP",
+   "GO",
+   "SLOW DOWN"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "traffic-light",
+  "category": "FLASHING_RED",
+  "question": "You approach a FLASHING RED traffic signal. What should you do first?",
+  "options": [
+   "STOP",
+   "GO",
+   "SLOW DOWN"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "traffic-light",
+  "category": "FLASHING_RED",
+  "question": "The traffic signal is FLASHING RED. What is the proper action?",
+  "options": [
+   "STOP",
+   "GO WITH CAUTION",
+   "GO"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "traffic-light",
+  "category": "FLASHING_RED",
+  "question": "You are approaching a FLASHING RED signal and the intersection is not yet safe. What should you do?",
+  "options": [
+   "STOP",
+   "GO",
+   "SLOW DOWN"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "traffic-light",
+  "category": "FLASHING_RED",
+  "question": "You have reached a FLASHING RED signal. What should you do before proceeding?",
+  "options": [
+   "STOP",
+   "GO",
+   "GO WITH CAUTION"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "traffic-light",
+  "category": "FLASHING_RED",
+  "question": "A FLASHING RED light is operating at the intersection. What should you do?",
+  "options": [
+   "STOP",
+   "SLOW DOWN",
+   "GO"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "traffic-light",
+  "category": "YELLOW",
+  "question": "The traffic light changes to YELLOW as you approach the intersection. What should you do?",
+  "options": [
+   "STOP",
+   "GO",
+   "GO WITH CAUTION"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "traffic-light",
+  "category": "YELLOW",
+  "question": "You see a YELLOW traffic signal while approaching the intersection. What is the safest action?",
+  "options": [
+   "STOP",
+   "GO",
+   "SLOW DOWN"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "traffic-light",
+  "category": "YELLOW",
+  "question": "The signal ahead is YELLOW and the RED signal is about to appear. What should you do?",
+  "options": [
+   "STOP",
+   "GO",
+   "GO WITH CAUTION"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "traffic-light",
+  "category": "YELLOW",
+  "question": "You are approaching an intersection and the signal turns YELLOW. What should you do?",
+  "options": [
+   "STOP",
+   "GO",
+   "SLOW DOWN"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "traffic-light",
+  "category": "YELLOW",
+  "question": "A YELLOW signal is displayed as you approach the intersection. What should you do?",
+  "options": [
+   "STOP",
+   "GO",
+   "GO WITH CAUTION"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "traffic-light",
+  "category": "FLASHING_YELLOW",
+  "question": "You approach a FLASHING YELLOW traffic signal. What should you do?",
+  "options": [
+   "SLOW DOWN",
+   "STOP",
+   "GO"
+  ],
+  "answer": "SLOW DOWN"
+ },
+ {
+  "module": "traffic-light",
+  "category": "FLASHING_YELLOW",
+  "question": "The traffic light is FLASHING YELLOW. What is the proper action?",
+  "options": [
+   "SLOW DOWN",
+   "STOP",
+   "GO"
+  ],
+  "answer": "SLOW DOWN"
+ },
+ {
+  "module": "traffic-light",
+  "category": "FLASHING_YELLOW",
+  "question": "You see a FLASHING YELLOW signal at an intersection. What should you do?",
+  "options": [
+   "SLOW DOWN",
+   "GO",
+   "STOP"
+  ],
+  "answer": "SLOW DOWN"
+ },
+ {
+  "module": "traffic-light",
+  "category": "FLASHING_YELLOW",
+  "question": "A FLASHING YELLOW signal is operating ahead. What should you do?",
+  "options": [
+   "SLOW DOWN",
+   "GO",
+   "STOP"
+  ],
+  "answer": "SLOW DOWN"
+ },
+ {
+  "module": "traffic-light",
+  "category": "FLASHING_YELLOW",
+  "question": "You are approaching a FLASHING YELLOW traffic light. What is the safest action?",
+  "options": [
+   "SLOW DOWN",
+   "STOP",
+   "GO"
+  ],
+  "answer": "SLOW DOWN"
+ },
+ {
+  "module": "traffic-light",
+  "category": "GREEN",
+  "question": "The traffic light is GREEN and the intersection is clear. What should you do?",
+  "options": [
+   "GO",
+   "STOP",
+   "SLOW DOWN"
+  ],
+  "answer": "GO"
+ },
+ {
+  "module": "traffic-light",
+  "category": "GREEN",
+  "question": "The traffic signal is GREEN and there are no pedestrians crossing. What should you do?",
+  "options": [
+   "GO",
+   "STOP",
+   "GO WITH CAUTION"
+  ],
+  "answer": "GO"
+ },
+ {
+  "module": "traffic-light",
+  "category": "GREEN",
+  "question": "You have a GREEN signal and the intersection is clear of conflicting traffic. What should you do?",
+  "options": [
+   "GO",
+   "STOP",
+   "SLOW DOWN"
+  ],
+  "answer": "GO"
+ },
+ {
+  "module": "traffic-light",
+  "category": "GREEN",
+  "question": "The light is GREEN and it is safe to proceed through the intersection. What should you do?",
+  "options": [
+   "GO",
+   "STOP",
+   "GO WITH CAUTION"
+  ],
+  "answer": "GO"
+ },
+ {
+  "module": "traffic-light",
+  "category": "GREEN",
+  "question": "You are facing a GREEN traffic signal and there are no pedestrians using the intersection. What should you do?",
+  "options": [
+   "GO",
+   "STOP",
+   "SLOW DOWN"
+  ],
+  "answer": "GO"
+ },
+ {
+  "module": "traffic-light",
+  "category": "GREEN",
+  "question": "The traffic light is GREEN, but pedestrians are lawfully crossing the intersection. What should you do?",
+  "options": [
+   "STOP",
+   "GO",
+   "SLOW DOWN"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "traffic-light",
+  "category": "GREEN",
+  "question": "You have a GREEN signal, but pedestrians are still crossing your path. What should you do?",
+  "options": [
+   "STOP",
+   "GO",
+   "GO WITH CAUTION"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "traffic-light",
+  "category": "GREEN",
+  "question": "The traffic light is GREEN, but pedestrians are using the intersection. What should you do?",
+  "options": [
+   "STOP",
+   "GO",
+   "SLOW DOWN"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "traffic-light",
+  "category": "GREEN",
+  "question": "Your signal is GREEN, but a pedestrian is lawfully crossing the intersection. What should you do?",
+  "options": [
+   "STOP",
+   "GO",
+   "GO WITH CAUTION"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "traffic-light",
+  "category": "FLASHING_GREEN",
+  "question": "You approach a FLASHING GREEN traffic signal. What should you do?",
+  "options": [
+   "GO WITH CAUTION",
+   "STOP",
+   "GO"
+  ],
+  "answer": "GO WITH CAUTION"
+ },
+ {
+  "module": "traffic-light",
+  "category": "FLASHING_GREEN",
+  "question": "The traffic light is FLASHING GREEN. What is the proper action?",
+  "options": [
+   "GO WITH CAUTION",
+   "STOP",
+   "SLOW DOWN"
+  ],
+  "answer": "GO WITH CAUTION"
+ },
+ {
+  "module": "traffic-light",
+  "category": "FLASHING_GREEN",
+  "question": "You see a FLASHING GREEN signal at an intersection. What should you do?",
+  "options": [
+   "GO WITH CAUTION",
+   "STOP",
+   "GO"
+  ],
+  "answer": "GO WITH CAUTION"
+ },
+ {
+  "module": "traffic-light",
+  "category": "FLASHING_GREEN",
+  "question": "The signal is FLASHING GREEN and you are approaching the intersection. What should you do?",
+  "options": [
+   "GO WITH CAUTION",
+   "STOP",
+   "GO"
+  ],
+  "answer": "GO WITH CAUTION"
+ },
+ {
+  "module": "traffic-light",
+  "category": "FLASHING_GREEN",
+  "question": "You are facing a FLASHING GREEN traffic signal. What should you do?",
+  "options": [
+   "GO WITH CAUTION",
+   "STOP",
+   "SLOW DOWN"
+  ],
+  "answer": "GO WITH CAUTION"
+ },
+ {
+  "module": "traffic-light",
+  "category": "GREEN",
+  "question": "Your signal turns GREEN and no vehicles or pedestrians are in the intersection. What should you do?",
+  "options": [
+   "STOP",
+   "GO",
+   "SLOW DOWN"
+  ],
+  "answer": "GO"
+ },
+ {
+  "module": "traffic-light",
+  "category": "GREEN",
+  "question": "You are approaching a GREEN signal and the intersection is completely clear. What is the proper action?",
+  "options": [
+   "SLOW DOWN",
+   "STOP",
+   "GO"
+  ],
+  "answer": "GO"
+ },
+ {
+  "module": "traffic-light",
+  "category": "GREEN",
+  "question": "The signal is GREEN and you can see that nobody is crossing. What should you do?",
+  "options": [
+   "GO WITH CAUTION",
+   "GO",
+   "STOP"
+  ],
+  "answer": "GO"
+ },
+ {
+  "module": "traffic-light",
+  "category": "GREEN",
+  "question": "You are first in line and the light turns GREEN with a clear intersection. What should you do?",
+  "options": [
+   "STOP",
+   "SLOW DOWN",
+   "GO"
+  ],
+  "answer": "GO"
+ },
+ {
+  "module": "traffic-light",
+  "category": "GREEN",
+  "question": "The traffic light is GREEN and there is no conflicting traffic. What should you do?",
+  "options": [
+   "GO",
+   "STOP",
+   "GO WITH CAUTION"
+  ],
+  "answer": "GO"
+ },
+ {
+  "module": "traffic-light",
+  "category": "FLASHING_YELLOW",
+  "question": "A FLASHING YELLOW light is shown at the intersection ahead. What should you do as you approach?",
+  "options": [
+   "GO",
+   "SLOW DOWN",
+   "STOP"
+  ],
+  "answer": "SLOW DOWN"
+ },
+ {
+  "module": "traffic-light",
+  "category": "FLASHING_YELLOW",
+  "question": "You notice the signal ahead is FLASHING YELLOW. What is the correct action?",
+  "options": [
+   "STOP",
+   "GO",
+   "SLOW DOWN"
+  ],
+  "answer": "SLOW DOWN"
+ },
+ {
+  "module": "traffic-light",
+  "category": "FLASHING_YELLOW",
+  "question": "While driving, you see a FLASHING YELLOW signal. What should you do first?",
+  "options": [
+   "GO",
+   "STOP",
+   "SLOW DOWN"
+  ],
+  "answer": "SLOW DOWN"
+ },
+ {
+  "module": "traffic-light",
+  "category": "FLASHING_YELLOW",
+  "question": "The traffic signal you are nearing is FLASHING YELLOW. What should you do?",
+  "options": [
+   "SLOW DOWN",
+   "GO",
+   "STOP"
+  ],
+  "answer": "SLOW DOWN"
+ },
+ {
+  "module": "traffic-light",
+  "category": "FLASHING_GREEN",
+  "question": "A FLASHING GREEN signal is displayed ahead. What should you do?",
+  "options": [
+   "STOP",
+   "GO WITH CAUTION",
+   "GO"
+  ],
+  "answer": "GO WITH CAUTION"
+ },
+ {
+  "module": "traffic-light",
+  "category": "FLASHING_GREEN",
+  "question": "You are approaching an intersection with a FLASHING GREEN light. What is the proper action?",
+  "options": [
+   "GO",
+   "SLOW DOWN",
+   "GO WITH CAUTION"
+  ],
+  "answer": "GO WITH CAUTION"
+ },
+ {
+  "module": "traffic-light",
+  "category": "FLASHING_GREEN",
+  "question": "The light ahead is FLASHING GREEN. What should you do as you enter the intersection?",
+  "options": [
+   "STOP",
+   "GO",
+   "GO WITH CAUTION"
+  ],
+  "answer": "GO WITH CAUTION"
+ },
+ {
+  "module": "traffic-light",
+  "category": "FLASHING_GREEN",
+  "question": "You see a FLASHING GREEN signal and the intersection looks clear. What should you do?",
+  "options": [
+   "GO WITH CAUTION",
+   "STOP",
+   "SLOW DOWN"
+  ],
+  "answer": "GO WITH CAUTION"
+ },
+ {
+  "module": "pedestrian",
+  "category": "PEDESTRIAN_CROSSING",
+  "question": "A pedestrian is already crossing the marked crosswalk directly ahead of you. What should you do?",
+  "options": [
+   "STOP",
+   "SLOW DOWN",
+   "GO"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "pedestrian",
+  "category": "PEDESTRIAN_CROSSING",
+  "question": "Several pedestrians are crossing the road within the marked crosswalk. What should you do?",
+  "options": [
+   "STOP",
+   "SLOW DOWN",
+   "GO"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "pedestrian",
+  "category": "PEDESTRIAN_CROSSING",
+  "question": "A pedestrian is directly in your vehicle's path at a crosswalk. What should you do?",
+  "options": [
+   "STOP",
+   "GO WITH CAUTION",
+   "GO"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "pedestrian",
+  "category": "PEDESTRIAN_CROSSING",
+  "question": "You are approaching a crosswalk and a pedestrian is halfway across the road, right in front of you. What should you do?",
+  "options": [
+   "SLOW DOWN",
+   "STOP",
+   "GO"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "pedestrian",
+  "category": "PEDESTRIAN_CROSSING",
+  "question": "A pedestrian has the right-of-way and is crossing at the marked crosswalk ahead of your vehicle. What should you do?",
+  "options": [
+   "GO",
+   "STOP",
+   "GO WITH CAUTION"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "pedestrian",
+  "category": "PEDESTRIAN_CROSSING",
+  "question": "You are driving in a residential area and a pedestrian is crossing within the crosswalk ahead. What should you do?",
+  "options": [
+   "GO",
+   "SLOW DOWN",
+   "STOP"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "pedestrian",
+  "category": "PEDESTRIAN_CROSSING",
+  "question": "A pedestrian steps onto the crosswalk right in front of your vehicle. What should you do?",
+  "options": [
+   "GO WITH CAUTION",
+   "STOP",
+   "SLOW DOWN"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "pedestrian",
+  "category": "PEDESTRIAN_CROSSING",
+  "question": "You are close to a crosswalk and a pedestrian is already crossing directly in your lane. What should you do?",
+  "options": [
+   "STOP",
+   "GO",
+   "GO WITH CAUTION"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "pedestrian",
+  "category": "PEDESTRIAN_APPROACHING",
+  "question": "A pedestrian is standing at the corner and appears ready to step onto the crosswalk ahead. What should you do?",
+  "options": [
+   "GO",
+   "SLOW DOWN",
+   "STOP"
+  ],
+  "answer": "SLOW DOWN"
+ },
+ {
+  "module": "pedestrian",
+  "category": "PEDESTRIAN_APPROACHING",
+  "question": "You notice a pedestrian approaching the edge of the sidewalk near the crosswalk up ahead. What should you do?",
+  "options": [
+   "SLOW DOWN",
+   "GO",
+   "GO WITH CAUTION"
+  ],
+  "answer": "SLOW DOWN"
+ },
+ {
+  "module": "pedestrian",
+  "category": "PEDESTRIAN_APPROACHING",
+  "question": "A pedestrian is walking toward the crosswalk but has not yet stepped onto the road. What should you do?",
+  "options": [
+   "GO",
+   "STOP",
+   "SLOW DOWN"
+  ],
+  "answer": "SLOW DOWN"
+ },
+ {
+  "module": "pedestrian",
+  "category": "PEDESTRIAN_APPROACHING",
+  "question": "You are approaching a crosswalk and see a pedestrian glancing at traffic before stepping in. What should you do?",
+  "options": [
+   "SLOW DOWN",
+   "GO WITH CAUTION",
+   "GO"
+  ],
+  "answer": "SLOW DOWN"
+ },
+ {
+  "module": "pedestrian",
+  "category": "PEDESTRIAN_APPROACHING",
+  "question": "A pedestrian is waiting at the curb of a marked crossing as you approach from a distance. What should you do?",
+  "options": [
+   "GO",
+   "SLOW DOWN",
+   "STOP"
+  ],
+  "answer": "SLOW DOWN"
+ },
+ {
+  "module": "pedestrian",
+  "category": "PEDESTRIAN_APPROACHING",
+  "question": "You see a pedestrian near a school zone crosswalk who looks like they are about to cross. What should you do?",
+  "options": [
+   "SLOW DOWN",
+   "GO",
+   "GO WITH CAUTION"
+  ],
+  "answer": "SLOW DOWN"
+ },
+ {
+  "module": "pedestrian",
+  "category": "PEDESTRIAN_APPROACHING",
+  "question": "A pedestrian is approaching an unmarked intersection where people often cross. What should you do?",
+  "options": [
+   "GO WITH CAUTION",
+   "SLOW DOWN",
+   "GO"
+  ],
+  "answer": "SLOW DOWN"
+ },
+ {
+  "module": "pedestrian",
+  "category": "PEDESTRIAN_APPROACHING",
+  "question": "You spot a child near the curb who might dart into the crosswalk ahead. What should you do?",
+  "options": [
+   "GO",
+   "STOP",
+   "SLOW DOWN"
+  ],
+  "answer": "SLOW DOWN"
+ },
+ {
+  "module": "pedestrian",
+  "category": "CLEAR_CROSSWALK",
+  "question": "The marked crosswalk is completely clear and no pedestrian is present. What may you do?",
+  "options": [
+   "STOP",
+   "SLOW DOWN",
+   "GO"
+  ],
+  "answer": "GO"
+ },
+ {
+  "module": "pedestrian",
+  "category": "CLEAR_CROSSWALK",
+  "question": "You approach a crosswalk and there are no pedestrians using it or nearby. What should you do?",
+  "options": [
+   "STOP",
+   "GO WITH CAUTION",
+   "GO"
+  ],
+  "answer": "GO"
+ },
+ {
+  "module": "pedestrian",
+  "category": "CLEAR_CROSSWALK",
+  "question": "The pedestrian crossing ahead is clear and the roadway is safe to proceed. What should you do?",
+  "options": [
+   "SLOW DOWN",
+   "STOP",
+   "GO"
+  ],
+  "answer": "GO"
+ },
+ {
+  "module": "pedestrian",
+  "category": "CLEAR_CROSSWALK",
+  "question": "You reach a marked crosswalk but no pedestrian is present anywhere in sight. What action is appropriate?",
+  "options": [
+   "STOP",
+   "GO WITH CAUTION",
+   "GO"
+  ],
+  "answer": "GO"
+ },
+ {
+  "module": "pedestrian",
+  "category": "CLEAR_CROSSWALK",
+  "question": "The crosswalk is clear and there is no pedestrian entering or nearby it. What should you do?",
+  "options": [
+   "SLOW DOWN",
+   "STOP",
+   "GO"
+  ],
+  "answer": "GO"
+ },
+ {
+  "module": "pedestrian",
+  "category": "CLEAR_CROSSWALK",
+  "question": "The crosswalk is empty and the surrounding road is clear on both sides. What action is appropriate?",
+  "options": [
+   "STOP",
+   "SLOW DOWN",
+   "GO"
+  ],
+  "answer": "GO"
+ },
+ {
+  "module": "pedestrian",
+  "category": "CLEAR_CROSSWALK",
+  "question": "You are driving on an open road and pass an empty marked crosswalk with no one around. What should you do?",
+  "options": [
+   "GO WITH CAUTION",
+   "STOP",
+   "GO"
+  ],
+  "answer": "GO"
+ },
+ {
+  "module": "pedestrian",
+  "category": "CLEAR_CROSSWALK",
+  "question": "No pedestrians are visible near the crosswalk and the road ahead is completely clear. What should you do?",
+  "options": [
+   "SLOW DOWN",
+   "GO",
+   "STOP"
+  ],
+  "answer": "GO"
+ },
+ {
+  "module": "pedestrian",
+  "category": "CROSSWALK_CAUTION",
+  "question": "A pedestrian has just cleared the crosswalk and the road ahead is otherwise open. What may you do?",
+  "options": [
+   "STOP",
+   "SLOW DOWN",
+   "GO WITH CAUTION"
+  ],
+  "answer": "GO WITH CAUTION"
+ },
+ {
+  "module": "pedestrian",
+  "category": "CROSSWALK_CAUTION",
+  "question": "The pedestrian has safely finished crossing, but a parked vehicle blocks part of your view of the crosswalk. What should you do?",
+  "options": [
+   "GO",
+   "STOP",
+   "GO WITH CAUTION"
+  ],
+  "answer": "GO WITH CAUTION"
+ },
+ {
+  "module": "pedestrian",
+  "category": "CROSSWALK_CAUTION",
+  "question": "You are approaching a crosswalk with no pedestrian visible, but your view is partly blocked by a stalled vehicle. What should you do?",
+  "options": [
+   "GO",
+   "STOP",
+   "GO WITH CAUTION"
+  ],
+  "answer": "GO WITH CAUTION"
+ },
+ {
+  "module": "pedestrian",
+  "category": "CROSSWALK_CAUTION",
+  "question": "A pedestrian has finished crossing and there is no one else entering the crosswalk, but visibility ahead is poor due to fog. What should you do?",
+  "options": [
+   "GO",
+   "STOP",
+   "GO WITH CAUTION"
+  ],
+  "answer": "GO WITH CAUTION"
+ },
+ {
+  "module": "pedestrian",
+  "category": "CROSSWALK_CAUTION",
+  "question": "The crosswalk near a school zone appears clear, but children could still run out unexpectedly. What should you do?",
+  "options": [
+   "GO",
+   "STOP",
+   "GO WITH CAUTION"
+  ],
+  "answer": "GO WITH CAUTION"
+ },
+ {
+  "module": "pedestrian",
+  "category": "CROSSWALK_CAUTION",
+  "question": "A pedestrian has stepped off the crosswalk onto the sidewalk, but another one may follow closely behind. What should you do?",
+  "options": [
+   "STOP",
+   "GO",
+   "GO WITH CAUTION"
+  ],
+  "answer": "GO WITH CAUTION"
+ },
+ {
+  "module": "pedestrian",
+  "category": "CROSSWALK_CAUTION",
+  "question": "You are passing a busy crosswalk during rush hour where the last pedestrian just stepped clear. What should you do?",
+  "options": [
+   "GO",
+   "STOP",
+   "GO WITH CAUTION"
+  ],
+  "answer": "GO WITH CAUTION"
+ },
+ {
+  "module": "pedestrian",
+  "category": "CROSSWALK_CAUTION",
+  "question": "The crosswalk appears empty at night, but the streetlight is dim and visibility is limited. What should you do?",
+  "options": [
+   "STOP",
+   "GO",
+   "GO WITH CAUTION"
+  ],
+  "answer": "GO WITH CAUTION"
+ },
+ {
+  "module": "right-of-way",
+  "category": "VEHICLE_RIGHT",
+  "question": "You and another vehicle approach an intersection at approximately the same time. The other vehicle is on your right. What should you do?",
+  "options": [
+   "YIELD",
+   "GO",
+   "STOP",
+   "WAIT"
+  ],
+  "answer": "YIELD"
+ },
+ {
+  "module": "right-of-way",
+  "category": "VEHICLE_IN_INTERSECTION",
+  "question": "Another vehicle has already entered the intersection while you are still approaching it. What should you do?",
+  "options": [
+   "GO",
+   "YIELD",
+   "STOP",
+   "WAIT"
+  ],
+  "answer": "YIELD"
+ },
+ {
+  "module": "right-of-way",
+  "category": "LEFT_TURN",
+  "question": "You are approaching an intersection while another vehicle within the intersection is turning left across your line of travel and has signaled its intention. What should you do?",
+  "options": [
+   "GO",
+   "YIELD",
+   "STOP",
+   "WAIT"
+  ],
+  "answer": "YIELD"
+ },
+ {
+  "module": "right-of-way",
+  "category": "PEDESTRIAN",
+  "question": "You are driving within a business or residential district and a pedestrian is crossing the highway within a crosswalk. What should you do?",
+  "options": [
+   "GO",
+   "YIELD",
+   "STOP",
+   "WAIT"
+  ],
+  "answer": "YIELD"
+ },
+ {
+  "module": "right-of-way",
+  "category": "ENTER_HIGHWAY",
+  "question": "You are entering a highway from a private road. A vehicle is already approaching on the highway with enough time for you to yield safely. What should you do?",
+  "options": [
+   "GO",
+   "YIELD",
+   "STOP",
+   "WAIT"
+  ],
+  "answer": "YIELD"
+ },
+ {
+  "module": "right-of-way",
+  "category": "VEHICLE_RIGHT",
+  "question": "Two vehicles approach an intersection at approximately the same time. The other vehicle is on your right. What is your proper action?",
+  "options": [
+   "STOP",
+   "YIELD",
+   "GO",
+   "WAIT"
+  ],
+  "answer": "YIELD"
+ },
+ {
+  "module": "right-of-way",
+  "category": "LEFT_TURN",
+  "question": "A left-turning vehicle with a visible signal is crossing your line of travel at the intersection. What should you do?",
+  "options": [
+   "YIELD",
+   "GO",
+   "STOP",
+   "WAIT"
+  ],
+  "answer": "YIELD"
+ },
+ {
+  "module": "right-of-way",
+  "category": "PEDESTRIAN",
+  "question": "A pedestrian is lawfully crossing within a crosswalk while you are driving on the highway. What should you do?",
+  "options": [
+   "GO",
+   "YIELD",
+   "WAIT",
+   "STOP"
+  ],
+  "answer": "YIELD"
+ },
+ {
+  "module": "right-of-way",
+  "category": "YOUR_PRIORITY",
+  "question": "You and another vehicle approach an intersection at approximately the same time. The other vehicle is on your left. What should you do?",
+  "options": [
+   "YIELD",
+   "STOP",
+   "GO",
+   "WAIT"
+  ],
+  "answer": "GO"
+ },
+ {
+  "module": "right-of-way",
+  "category": "YOUR_PRIORITY",
+  "question": "You have already entered and are proceeding through the intersection when another vehicle approaches from a side street. What should you do?",
+  "options": [
+   "STOP",
+   "YIELD",
+   "GO",
+   "WAIT"
+  ],
+  "answer": "GO"
+ },
+ {
+  "module": "right-of-way",
+  "category": "YOUR_PRIORITY",
+  "question": "You have come to a complete stop at a stop sign and no other vehicle or pedestrian is approaching from any direction. What should you do?",
+  "options": [
+   "WAIT",
+   "YIELD",
+   "GO",
+   "STOP"
+  ],
+  "answer": "GO"
+ },
+ {
+  "module": "right-of-way",
+  "category": "YOUR_PRIORITY",
+  "question": "The vehicle ahead of you has just cleared the intersection and the traffic light for your direction is green with no cross traffic. What should you do?",
+  "options": [
+   "STOP",
+   "WAIT",
+   "GO",
+   "YIELD"
+  ],
+  "answer": "GO"
+ },
+ {
+  "module": "right-of-way",
+  "category": "YOUR_PRIORITY",
+  "question": "Another driver waves and signals for you to proceed first at a narrow bridge, and the way ahead is clear. What should you do?",
+  "options": [
+   "YIELD",
+   "WAIT",
+   "GO",
+   "STOP"
+  ],
+  "answer": "GO"
+ },
+ {
+  "module": "right-of-way",
+  "category": "YOUR_PRIORITY",
+  "question": "You are already traveling straight through a green light intersection with no pedestrians or crossing vehicles. What should you do?",
+  "options": [
+   "WAIT",
+   "STOP",
+   "GO",
+   "YIELD"
+  ],
+  "answer": "GO"
+ },
+ {
+  "module": "right-of-way",
+  "category": "YOUR_PRIORITY",
+  "question": "At a four-way stop, you arrived and came to a complete stop before all the other vehicles. What should you do?",
+  "options": [
+   "WAIT",
+   "YIELD",
+   "GO",
+   "STOP"
+  ],
+  "answer": "GO"
+ },
+ {
+  "module": "right-of-way",
+  "category": "YOUR_PRIORITY",
+  "question": "You are on the main highway while a vehicle from a private road has already stopped and is waiting for you to pass. What should you do?",
+  "options": [
+   "YIELD",
+   "STOP",
+   "GO",
+   "WAIT"
+  ],
+  "answer": "GO"
+ },
+ {
+  "module": "right-of-way",
+  "category": "FULL_STOP_REQUIRED",
+  "question": "You approach an intersection controlled by a stop sign, and cross traffic is passing continuously with no safe gap. What should you do?",
+  "options": [
+   "GO",
+   "YIELD",
+   "STOP",
+   "WAIT"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "right-of-way",
+  "category": "FULL_STOP_REQUIRED",
+  "question": "An emergency vehicle with sirens and flashing lights is approaching the intersection from a side street. What should you do?",
+  "options": [
+   "GO",
+   "YIELD",
+   "STOP",
+   "WAIT"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "right-of-way",
+  "category": "FULL_STOP_REQUIRED",
+  "question": "You are approaching a blind intersection with obstructed views on both sides and cannot confirm it is clear. What should you do?",
+  "options": [
+   "GO",
+   "WAIT",
+   "STOP",
+   "YIELD"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "right-of-way",
+  "category": "FULL_STOP_REQUIRED",
+  "question": "A school bus ahead of you has stopped with its stop signal arm extended to load or unload children. What should you do?",
+  "options": [
+   "GO",
+   "YIELD",
+   "STOP",
+   "WAIT"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "right-of-way",
+  "category": "FULL_STOP_REQUIRED",
+  "question": "You reach a railroad crossing and the warning lights are flashing, signaling an approaching train. What should you do?",
+  "options": [
+   "GO",
+   "WAIT",
+   "STOP",
+   "YIELD"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "right-of-way",
+  "category": "FULL_STOP_REQUIRED",
+  "question": "You are approaching a stop sign at an intersection with heavy, continuous cross traffic. What should you do?",
+  "options": [
+   "GO",
+   "YIELD",
+   "STOP",
+   "WAIT"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "right-of-way",
+  "category": "FULL_STOP_REQUIRED",
+  "question": "A traffic enforcer signals for all vehicles in your direction to halt completely. What should you do?",
+  "options": [
+   "GO",
+   "WAIT",
+   "STOP",
+   "YIELD"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "right-of-way",
+  "category": "FULL_STOP_REQUIRED",
+  "question": "You are approaching a pedestrian lane where a group of students is about to cross and a crossing guard raises a stop sign paddle. What should you do?",
+  "options": [
+   "GO",
+   "YIELD",
+   "STOP",
+   "WAIT"
+  ],
+  "answer": "STOP"
+ },
+ {
+  "module": "right-of-way",
+  "category": "WAIT_FOR_GAP",
+  "question": "You are entering a busy highway from a private road, and there is a continuous stream of vehicles with no safe gap to merge. What should you do?",
+  "options": [
+   "GO",
+   "YIELD",
+   "STOP",
+   "WAIT"
+  ],
+  "answer": "WAIT"
+ },
+ {
+  "module": "right-of-way",
+  "category": "WAIT_FOR_GAP",
+  "question": "A long line of pedestrians is still using the crosswalk and more are continuing to arrive. What should you do?",
+  "options": [
+   "GO",
+   "YIELD",
+   "STOP",
+   "WAIT"
+  ],
+  "answer": "WAIT"
+ },
+ {
+  "module": "right-of-way",
+  "category": "WAIT_FOR_GAP",
+  "question": "The vehicle ahead of you is yielding to crossing traffic and has not yet moved forward. What should you do?",
+  "options": [
+   "GO",
+   "YIELD",
+   "STOP",
+   "WAIT"
+  ],
+  "answer": "WAIT"
+ },
+ {
+  "module": "right-of-way",
+  "category": "WAIT_FOR_GAP",
+  "question": "You are queued at a busy intersection and the vehicles ahead of you have not yet moved. What should you do?",
+  "options": [
+   "GO",
+   "YIELD",
+   "STOP",
+   "WAIT"
+  ],
+  "answer": "WAIT"
+ },
+ {
+  "module": "right-of-way",
+  "category": "WAIT_FOR_GAP",
+  "question": "You are trying to turn left across oncoming traffic, but vehicles keep passing with no safe opening. What should you do?",
+  "options": [
+   "GO",
+   "YIELD",
+   "STOP",
+   "WAIT"
+  ],
+  "answer": "WAIT"
+ },
+ {
+  "module": "right-of-way",
+  "category": "WAIT_FOR_GAP",
+  "question": "You are parked and preparing to pull out, but a continuous line of vehicles is passing with no gap yet. What should you do?",
+  "options": [
+   "GO",
+   "YIELD",
+   "STOP",
+   "WAIT"
+  ],
+  "answer": "WAIT"
+ },
+ {
+  "module": "right-of-way",
+  "category": "WAIT_FOR_GAP",
+  "question": "You are behind a vehicle that has stopped for a pedestrian still crossing, blocking your lane. What should you do?",
+  "options": [
+   "GO",
+   "YIELD",
+   "STOP",
+   "WAIT"
+  ],
+  "answer": "WAIT"
+ },
+ {
+  "module": "right-of-way",
+  "category": "WAIT_FOR_GAP",
+  "question": "Traffic ahead is at a standstill and there is no room for your vehicle to proceed safely. What should you do?",
+  "options": [
+   "GO",
+   "YIELD",
+   "STOP",
+   "WAIT"
+  ],
+  "answer": "WAIT"
+ },
+ {
+  "module": "lane-use",
+  "category": "LANE_CHANGE",
+  "question": "You want to change to another lane, but a vehicle is approaching from behind. What should you do?",
+  "options": [
+   "STAY IN LANE",
+   "CHANGE LEFT",
+   "CHANGE RIGHT",
+   "WAIT"
+  ],
+  "answer": "WAIT"
+ },
+ {
+  "module": "lane-use",
+  "category": "LANE_CHANGE",
+  "question": "You checked your mirrors and blind spot and the lane on your left is clear. What should you do?",
+  "options": [
+   "STAY IN LANE",
+   "CHANGE LEFT",
+   "CHANGE RIGHT",
+   "WAIT"
+  ],
+  "answer": "CHANGE LEFT"
+ },
+ {
+  "module": "lane-use",
+  "category": "LANE_CHANGE",
+  "question": "The lane on your right is clear and you need to move into it. What should you do?",
+  "options": [
+   "STAY IN LANE",
+   "CHANGE LEFT",
+   "CHANGE RIGHT",
+   "WAIT"
+  ],
+  "answer": "CHANGE RIGHT"
+ },
+ {
+  "module": "lane-use",
+  "category": "LANE_CHANGE",
+  "question": "You want to change lanes, but the lane beside you is occupied by another vehicle. What should you do?",
+  "options": [
+   "STAY IN LANE",
+   "CHANGE LEFT",
+   "CHANGE RIGHT",
+   "WAIT"
+  ],
+  "answer": "WAIT"
+ },
+ {
+  "module": "lane-use",
+  "category": "LANE_CHANGE",
+  "question": "You are already in the correct lane and there is no need to change lanes. What should you do?",
+  "options": [
+   "STAY IN LANE",
+   "CHANGE LEFT",
+   "CHANGE RIGHT",
+   "WAIT"
+  ],
+  "answer": "STAY IN LANE"
+ },
+ {
+  "module": "lane-use",
+  "category": "LANE_CHANGE",
+  "question": "Before changing lanes, you notice that the lane you want to enter is not safe. What should you do?",
+  "options": [
+   "STAY IN LANE",
+   "CHANGE LEFT",
+   "CHANGE RIGHT",
+   "WAIT"
+  ],
+  "answer": "WAIT"
+ },
+ {
+  "module": "lane-use",
+  "category": "LANE_CHANGE",
+  "question": "You need to move one lane to the left and the lane is clear. What should you do?",
+  "options": [
+   "STAY IN LANE",
+   "CHANGE LEFT",
+   "CHANGE RIGHT",
+   "WAIT"
+  ],
+  "answer": "CHANGE LEFT"
+ },
+ {
+  "module": "lane-use",
+  "category": "LANE_CHANGE",
+  "question": "You need to move one lane to the right and the lane is clear. What should you do?",
+  "options": [
+   "STAY IN LANE",
+   "CHANGE LEFT",
+   "CHANGE RIGHT",
+   "WAIT"
+  ],
+  "answer": "CHANGE RIGHT"
+ },
+ {
+  "module": "lane-use",
+  "category": "LANE_MARKING",
+  "question": "Your lane is ending and the lane on your right is clear. What should you do?",
+  "options": [
+   "STAY IN LANE",
+   "CHANGE LEFT",
+   "CHANGE RIGHT",
+   "WAIT"
+  ],
+  "answer": "CHANGE RIGHT"
+ },
+ {
+  "module": "lane-use",
+  "category": "LANE_MARKING",
+  "question": "Your lane is ending and the lane on your left is clear. What should you do?",
+  "options": [
+   "STAY IN LANE",
+   "CHANGE LEFT",
+   "CHANGE RIGHT",
+   "WAIT"
+  ],
+  "answer": "CHANGE LEFT"
+ },
+ {
+  "module": "lane-use",
+  "category": "LANE_MARKING",
+  "question": "You see a solid line separating your lane from another lane. What should you do?",
+  "options": [
+   "STAY IN LANE",
+   "CHANGE LEFT",
+   "CHANGE RIGHT",
+   "WAIT"
+  ],
+  "answer": "STAY IN LANE"
+ },
+ {
+  "module": "lane-use",
+  "category": "LANE_MARKING",
+  "question": "The lane markings indicate that you are already in the proper lane for your destination. What should you do?",
+  "options": [
+   "STAY IN LANE",
+   "CHANGE LEFT",
+   "CHANGE RIGHT",
+   "WAIT"
+  ],
+  "answer": "STAY IN LANE"
+ },
+ {
+  "module": "lane-use",
+  "category": "TURNING",
+  "question": "You are preparing to make a right turn. Which lane should you position your vehicle in?",
+  "options": [
+   "STAY IN LANE",
+   "CHANGE LEFT",
+   "CHANGE RIGHT",
+   "WAIT"
+  ],
+  "answer": "CHANGE RIGHT"
+ },
+ {
+  "module": "lane-use",
+  "category": "TURNING",
+  "question": "You are preparing for a left turn and the proper lane is on your left. What should you do?",
+  "options": [
+   "STAY IN LANE",
+   "CHANGE LEFT",
+   "CHANGE RIGHT",
+   "WAIT"
+  ],
+  "answer": "CHANGE LEFT"
+ },
+ {
+  "module": "lane-use",
+  "category": "TURNING",
+  "question": "You are already positioned in the proper turning lane. What should you do?",
+  "options": [
+   "STAY IN LANE",
+   "CHANGE LEFT",
+   "CHANGE RIGHT",
+   "WAIT"
+  ],
+  "answer": "STAY IN LANE"
+ },
+ {
+  "module": "lane-use",
+  "category": "TURNING",
+  "question": "You are preparing for a turn but traffic makes changing lanes unsafe. What should you do?",
+  "options": [
+   "STAY IN LANE",
+   "CHANGE LEFT",
+   "CHANGE RIGHT",
+   "WAIT"
+  ],
+  "answer": "WAIT"
+ },
+ {
+  "module": "lane-use",
+  "category": "EXPRESSWAY",
+  "question": "You are driving on an expressway and need to pass another vehicle. Which action should you take?",
+  "options": [
+   "STAY IN LANE",
+   "CHANGE LEFT",
+   "CHANGE RIGHT",
+   "WAIT"
+  ],
+  "answer": "CHANGE LEFT"
+ },
+ {
+  "module": "lane-use",
+  "category": "EXPRESSWAY",
+  "question": "You have completed overtaking and the appropriate lane is on your right. What should you do?",
+  "options": [
+   "STAY IN LANE",
+   "CHANGE LEFT",
+   "CHANGE RIGHT",
+   "WAIT"
+  ],
+  "answer": "CHANGE RIGHT"
+ },
+ {
+  "module": "lane-use",
+  "category": "EXPRESSWAY",
+  "question": "You are driving a slow-moving vehicle and should remain in the appropriate slower lane. What should you do?",
+  "options": [
+   "STAY IN LANE",
+   "CHANGE LEFT",
+   "CHANGE RIGHT",
+   "WAIT"
+  ],
+  "answer": "STAY IN LANE"
+ },
+ {
+  "module": "lane-use",
+  "category": "EXPRESSWAY",
+  "question": "You want to overtake but the passing lane is occupied by another vehicle. What should you do?",
+  "options": [
+   "STAY IN LANE",
+   "CHANGE LEFT",
+   "CHANGE RIGHT",
+   "WAIT"
+  ],
+  "answer": "WAIT"
+ },
+ {
+  "module": "lane-use",
+  "category": "EXPRESSWAY",
+  "question": "You have finished passing another vehicle and it is safe to return to the appropriate lane. What should you do?",
+  "options": [
+   "STAY IN LANE",
+   "CHANGE LEFT",
+   "CHANGE RIGHT",
+   "WAIT"
+  ],
+  "answer": "CHANGE RIGHT"
+ },
+ {
+  "module": "lane-use",
+  "category": "ROAD_POSITION",
+  "question": "You are traveling on a two-way road and an oncoming vehicle is approaching. What should you do?",
+  "options": [
+   "STAY IN LANE",
+   "CHANGE LEFT",
+   "CHANGE RIGHT",
+   "WAIT"
+  ],
+  "answer": "STAY IN LANE"
+ },
+ {
+  "module": "lane-use",
+  "category": "ROAD_POSITION",
+  "question": "You are overtaking a vehicle traveling in the same direction. Which side should you normally use?",
+  "options": [
+   "STAY IN LANE",
+   "CHANGE LEFT",
+   "CHANGE RIGHT",
+   "WAIT"
+  ],
+  "answer": "CHANGE LEFT"
+ },
+ {
+  "module": "lane-use",
+  "category": "ROAD_POSITION",
+  "question": "You are returning to your proper lane after overtaking and the lane is clear. What should you do?",
+  "options": [
+   "STAY IN LANE",
+   "CHANGE LEFT",
+   "CHANGE RIGHT",
+   "WAIT"
+  ],
+  "answer": "CHANGE RIGHT"
+ },
+ {
+  "module": "lane-use",
+  "category": "ROAD_POSITION",
+  "question": "A vehicle is approaching and there is not enough space to safely change lanes. What should you do?",
+  "options": [
+   "STAY IN LANE",
+   "CHANGE LEFT",
+   "CHANGE RIGHT",
+   "WAIT"
+  ],
+  "answer": "WAIT"
+ }
+]
