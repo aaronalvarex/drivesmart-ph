@@ -1,7 +1,7 @@
 /* DriveSmart PH service worker: makes the app installable and keeps the app shell available.
    Pages, scripts and styles are fetched from the network first, so updates show up right away.
    Images are cached for speed. API calls are never cached. */
-const VERSION = "drivesmart-v14";
+const VERSION = "drivesmart-v15";
 const SHELL = ["/", "/index.html", "/css/style.css", "/js/data.js", "/js/ai.js", "/js/content.js", "/js/core.js", "/js/auth.js", "/js/sim.js", "/js/pages.js", "/js/chat.js", "/js/app.js",
   "/manifest.webmanifest", "/img/splash_logo.png", "/img/car1.png",
   "/fonts/plus-jakarta-sans-latin-400-normal.woff2", "/fonts/plus-jakarta-sans-latin-500-normal.woff2", "/fonts/plus-jakarta-sans-latin-600-normal.woff2",

@@ -258,7 +258,7 @@
     goView(r.view + 1);
   }
   async function leaveRound() {
-    const ok = await DS.confirm({ title: "Leave this round?", message: "Are you sure you want to go back? Your current round will not be saved.", ok: "Go back", cancel: "Stay" });
+    const ok = await DS.confirm({ title: "Leave this round?", message: "If you leave now, your current round will not be saved.", ok: "Quit", cancel: "Resume", danger: true });
     if (ok) { DS.stopTimer(); state.round = null; go("simulator"); }
   }
 
