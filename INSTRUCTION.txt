@@ -32,7 +32,7 @@ OPENING THE LOCAL APP FROM A PHONE (same Wi-Fi only)
 - The phone and the computer must be on the same Wi-Fi (not mobile data).
 - After npm start, the window shows "Phone : http://192.168.x.x:3000". Open it on the phone.
   If there are several addresses, use the one marked "try this one first".
-- You can also open Settings > Use on your phone and scan the QR code.
+- You can also open Settings > Share the app and scan the QR code.
 - If it does not open:
   1. Right-click  allow-phone-access.bat  in the folder and choose "Run as administrator" (once). This is the most common fix (Windows Firewall).
   2. Make sure the npm start window is still open.

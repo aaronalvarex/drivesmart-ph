@@ -154,19 +154,20 @@
 
   /* ---------- Settings ---------- */
   async function phoneGuide() {
-    DS.showModal("Use on your phone", '<div class="info-text">Loading...</div>');
+    DS.showModal("Share the app", '<div class="info-text">Loading...</div>');
     let html = "";
     try {
       const info = await api("GET", "/api/server-info");
       const here = location.hostname === "localhost" || location.hostname === "127.0.0.1";
       if (info.online) {
         const u = info.urls[0];
-        html += `<p>This app is online, so any phone, tablet, or computer with internet can open it. Scan the QR code or type the address below.</p>
-          <div class="qr-item"><div class="qr">${u.qr}</div><div><span class="pill ok">Online address</span><br><b class="addr">${esc(u.url)}</b></div></div>
-          <p class="muted small">To open it like an app: in the phone browser menu, choose <b>Add to Home screen</b> or <b>Install app</b>.</p>
-          <div class="row"><button class="btn-primary" id="pgClose" type="button">Close</button></div>`;
+        html += `<p>Share DriveSmart PH with anyone. Scan the QR code or type the link below on any phone, tablet, or computer. All you need is an internet connection.</p>
+          <div class="qr-item"><div class="qr">${u.qr}</div><div><span class="pill ok">App link</span><br><b class="addr">${esc(u.url)}</b></div></div>
+          <p class="muted small">Tip: To open it like an app, use your browser menu and choose <b>Add to Home screen</b> or <b>Install app</b>.</p>
+          <div class="row"><button class="btn-secondary" id="pgCopy" type="button">Copy link</button><button class="btn-primary" id="pgClose" type="button">Close</button></div>`;
         $("#modalBody").innerHTML = html;
         $("#pgClose").addEventListener("click", DS.closeModal);
+        $("#pgCopy").addEventListener("click", () => DS.copyText(u.url, $("#pgCopy")));
         return;
       }
       html += '<p>Your phone cannot open <b>localhost</b> (that is the phone itself). Open the computer\'s network address instead. The phone and the computer must be on the <b>same Wi-Fi</b>.</p>';
@@ -201,7 +202,7 @@
       <div class="card" style="margin-top:14px"><div class="muted small-caps">PREFERENCES</div>
         <div class="list-row"><span>Sound</span><button class="switch ${DS.soundOn() ? "on" : ""}" id="snd" role="switch" aria-checked="${DS.soundOn()}" aria-label="Sound"></button></div>
         <div class="list-row"><span>AI online features</span><span class="pill ${state.aiOnline ? "ok" : "off"}">${state.aiOnline ? "Connected" : "Offline mode"}</span></div>
-        <div class="list-row"><span>Use on your phone</span><button class="btn-secondary" id="phone" type="button">${ic("phone")} Show address</button></div>
+        <div class="list-row"><span>Share the app</span><button class="btn-secondary" id="phone" type="button">${ic("phone")} Show link and QR code</button></div>
         <div class="list-row" id="installRow" ${state.installPrompt ? "" : "hidden"}><span>Install DriveSmart PH as an app</span><button class="btn-secondary" id="install" type="button">${ic("download")} Install</button></div>
       </div>
       <div class="card" style="margin-top:14px"><div class="muted small-caps">ABOUT</div>

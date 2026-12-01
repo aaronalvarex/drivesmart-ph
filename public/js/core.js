@@ -222,6 +222,19 @@
   DS.stale = (token) => token !== DS.routeToken;      // true when the user already moved to another screen
 
   /* nice-to-have helpers used by several screens */
+  // Copies text to the clipboard (and tells the user). Works on HTTPS and localhost; has a fallback for older browsers.
+  DS.copyText = async function (text, btn) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+      try {
+        const t = document.createElement("textarea"); t.value = text; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+        document.body.appendChild(t); t.select(); ok = document.execCommand("copy"); t.remove();
+      } catch (e2) { ok = false; }
+    }
+    DS.toast(ok ? "Link copied." : "Could not copy. Press and hold the link to copy it.");
+    if (ok && btn) { const old = btn.textContent; btn.textContent = "Copied!"; setTimeout(() => { if (btn.isConnected) btn.textContent = old; }, 2000); }
+    return ok;
+  };
   DS.fullName = (u) => (u.firstName + " " + u.lastName).trim();
   DS.barClass = (pct) => (pct < 50 ? "low" : pct < 80 ? "mid" : "high");
   DS.weakRow = (w) => '<div class="weak-row"><span>' + esc(w.name) + '</span><div class="bar ' + DS.barClass(w.pct) + '"><i style="width:' + w.pct + '%"></i></div><b>' + w.pct + "%</b></div>";

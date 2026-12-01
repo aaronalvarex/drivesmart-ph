@@ -102,7 +102,7 @@ A phone cannot open `localhost` (on a phone that means the phone itself). It has
 
 1. Start the app (`npm start`) and keep the black window open.
 2. Connect the phone and the computer to the **same Wi-Fi** (not mobile data).
-3. `npm start` prints the addresses, for example `Phone : http://192.168.1.5:3000 (Wi-Fi - try this one first)`. Open that address in the phone browser, or open **Settings > Use on your phone** and scan the QR code.
+3. `npm start` prints the addresses, for example `Phone : http://192.168.1.5:3000 (Wi-Fi - try this one first)`. Open that address in the phone browser, or open **Settings > Share the app** and scan the QR code.
 
 If the phone cannot open it, the usual causes are the Windows Firewall (right-click **allow-phone-access.bat** and choose **Run as administrator**, once), a wrong or virtual address (use the one marked "try this one first"), mobile data or a different Wi-Fi, a Wi-Fi that blocks devices from seeing each other (use the phone's hotspot), or a server that is not running.
 

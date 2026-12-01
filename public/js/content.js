@@ -25,7 +25,7 @@ Read up on traffic rules and regulations grouped by topic (turning, right-of-way
 View your Driver Readiness Level, your best score and number of rounds for each simulator, and your weak topics. You can also edit your name, clear your progress, delete your account, or log out here.
 
 7. SETTINGS
-Turn simulator sound effects on or off, open the guide for using the app on your phone, and access this help section along with our FAQ, Privacy Policy, Terms of Service, and About page. The FAQ (in the menu) answers common questions about accounts, the simulator, the AI features, and using the app.
+Turn simulator sound effects on or off, open the link and QR code to share the app, and access this help section along with our FAQ, Privacy Policy, Terms of Service, and About page. The FAQ (in the menu) answers common questions about accounts, the simulator, the AI features, and using the app.
 
 8. AI FEATURES
 DriveSmart PH includes four AI features:
@@ -39,7 +39,7 @@ DriveSmart PH includes four AI features:
 - Ask DriveSmart: Click the "Ask DriveSmart" button at the top to ask about Philippine traffic rules or road signs. You can also click "Ask AI" on any road sign card. If the AI is not available, the chatbot searches the app's own Traffic Rules and Road Signs.
 
 9. USING THE APP ON YOUR PHONE
-DriveSmart PH is a website. Open https://drivesmart-ph.vercel.app in the browser of any phone, tablet, or computer. You do not need to install anything and you can use mobile data or Wi-Fi. Log in with the same account on any device and your progress will be there. To open it like an app, use your browser menu > Add to Home screen (or Install app). In Settings > Use on your phone you can also scan a QR code that opens the app.`],
+DriveSmart PH is a website. Open https://drivesmart-ph.vercel.app in the browser of any phone, tablet, or computer. You do not need to install anything and you can use mobile data or Wi-Fi. Log in with the same account on any device and your progress will be there. To open it like an app, use your browser menu > Add to Home screen (or Install app). In Settings > Share the app you can copy the link or scan a QR code that opens the app.`],
 
   privacy: ["Privacy Policy", `DriveSmart PH was built as an academic project. This policy explains what information the app saves and how it is used.
 
@@ -157,7 +157,7 @@ window.FAQ = [
   ] },
   { cat: "Using the app", items: [
     { q: "Do I need to install anything?", a: "No. DriveSmart PH is a website. Open https://drivesmart-ph.vercel.app in your browser, create an account, and start practicing. Installing it like an app is optional." },
-    { q: "Can I use DriveSmart PH on my phone?", a: "Yes. The app adjusts to any screen size. Open the link in your phone browser on Wi-Fi or mobile data. You can also scan the QR code in Settings > Use on your phone." },
+    { q: "Can I use DriveSmart PH on my phone?", a: "Yes. The app adjusts to any screen size. Open the link in your phone browser on Wi-Fi or mobile data. You can also copy the link or scan the QR code in Settings > Share the app." },
     { q: "Which browsers and devices work?", a: "Any phone, tablet, or computer with a recent browser: Chrome, Edge, Firefox, Safari, or Samsung Internet. If something looks broken, update your browser and refresh the page." },
     { q: "My phone cannot open the app. What should I do?", a: "Check that you typed the link correctly (https://drivesmart-ph.vercel.app) and that you have internet or mobile data. Refresh the page, or try another browser such as Chrome or Safari. Some school or public Wi-Fi blocks websites, so try your mobile data. If the page looks old, press Ctrl + F5 on a computer or clear the browser data on a phone." },
     { q: "Can other people open the app from their own phones and places?", a: "Yes. Anyone with the link and an internet connection can open it from anywhere. Each person creates their own account, and progress is saved separately for each account." },
