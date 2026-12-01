@@ -16,13 +16,19 @@
   const chatStatus = () => { $("#chatStatus").textContent = state.aiOnline ? "AI connected" : "Offline mode (searches the app's rules and signs)"; };
   DS.chatStatus = chatStatus;
 
+  // A "typing" bubble with three moving dots while the answer is on its way
+  function addTyping() {
+    const d = document.createElement("div"); d.className = "msg bot typing"; d.setAttribute("role", "status"); d.setAttribute("aria-label", "DriveSmart is typing");
+    d.innerHTML = '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>';
+    $("#chatLog").appendChild(d); $("#chatLog").scrollTop = $("#chatLog").scrollHeight; return d;
+  }
   let busy = false;
   async function send(text) {
     text = (text || $("#chatText").value).trim();
     if (!text || busy) return;
     busy = true; $("#chatText").value = ""; $("#chatSend").disabled = true; $("#chatChips").classList.add("hidden");
     addMsg("user", text);
-    const wait = addMsg("bot", "Thinking...");
+    const wait = addTyping();
     const res = await AI.chat(text, state.chatHistory);
     wait.remove();
     addMsg("bot", res.text, res.source === "ai" ? "AI answer" : "Offline answer");

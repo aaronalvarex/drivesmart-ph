@@ -45,7 +45,51 @@
   DS.modOf = (id) => DS.MODULES.find((m) => m.id === id);
 
   /* ---------- talking to the server ---------- */
-  DS.api = async function (method, url, body) {
+  /* ---------- loading indicators (top bar, "still loading" note, button spinners, skeletons) ---------- */
+  const net = { count: 0, show: null, slow: null };
+  const mk = (tag, id, cls, html) => { const e = document.createElement(tag); e.id = id; e.className = cls; if (html) e.innerHTML = html; document.body.appendChild(e); return e; };
+  const netbar = mk("div", "netbar", "netbar", "<i></i>"); netbar.setAttribute("aria-hidden", "true");
+  const slowNote = mk("div", "slowNote", "slownote hidden", '<span class="btn-spin" aria-hidden="true"></span><span>Still loading... the server may be waking up. This can take a few seconds.</span>');
+  slowNote.setAttribute("role", "status");
+  const srStatus = mk("div", "srStatus", "sr-only"); srStatus.setAttribute("role", "status"); srStatus.setAttribute("aria-live", "polite");
+  const netStart = () => {
+    if (++net.count !== 1) return;
+    net.show = setTimeout(() => { netbar.classList.add("on"); srStatus.textContent = "Loading"; document.body.setAttribute("aria-busy", "true"); }, 200);   // only when it takes longer than 0.2 s
+    net.slow = setTimeout(() => slowNote.classList.remove("hidden"), 4000);                                                                          // and a note after 4 s
+  };
+  const netEnd = () => {
+    net.count = Math.max(0, net.count - 1);
+    if (net.count) return;
+    clearTimeout(net.show); clearTimeout(net.slow);
+    netbar.classList.remove("on"); slowNote.classList.add("hidden"); srStatus.textContent = ""; document.body.removeAttribute("aria-busy");
+  };
+  // Button spinner: DS.busy(button, "Saving...") shows a spinner and disables the button. Call the returned function to restore it.
+  DS.busy = function (btn, text) {
+    if (!btn) return function () {};
+    const html = btn.innerHTML;
+    btn.disabled = true; btn.classList.add("is-busy"); btn.setAttribute("aria-busy", "true");
+    btn.innerHTML = '<span class="btn-spin" aria-hidden="true"></span><span>' + esc(text || "Please wait...") + "</span>";
+    return function done() { btn.innerHTML = html; btn.classList.remove("is-busy"); btn.removeAttribute("aria-busy"); btn.disabled = false; };
+  };
+  // Placeholder shapes shown while a page loads its data
+  DS.skeleton = function (kind) {
+    const sr = '<span class="sr-only">Loading</span>';
+    if (kind === "sim") return '<div class="sk-wrap" aria-hidden="true"><div class="sk sk-title"></div><div class="sk sk-line"></div><div class="sk-grid">' + '<div class="sk sk-modcard"></div>'.repeat(4) + "</div></div>" + sr;
+    if (kind === "profile") return '<div class="sk-wrap" aria-hidden="true"><div class="sk sk-banner"></div><div class="sk sk-card"></div><div class="sk-grid">' + '<div class="sk sk-modcard short"></div>'.repeat(2) + "</div></div>" + sr;
+    return '<div class="sk-wrap" aria-hidden="true"><div class="sk sk-banner"></div><div class="sk-row">' + '<div class="sk sk-stat"></div>'.repeat(3) + '</div><div class="sk sk-card"></div><div class="sk-row">' + '<div class="sk sk-tile"></div>'.repeat(3) + "</div></div>" + sr;
+  };
+  // Loads the progress numbers; shows the placeholders only if it takes longer than 0.2 s (so fast loads do not flicker)
+  DS.loadProgress = async function (kind) {
+    const t = setTimeout(() => { DS.app.innerHTML = DS.skeleton(kind); }, 200);
+    try { return await DS.getProgress(); } finally { clearTimeout(t); }
+  };
+  // When a page cannot load: say so and offer Try again
+  DS.retryView = function (err) {
+    DS.app.innerHTML = '<div class="loading retry"><p><b>Could not load this page.</b></p><p class="muted small">' + esc((err && err.message) || "Please check your internet connection.") + '</p><button class="btn-primary" id="retryBtn" type="button">Try again</button></div>';
+    const b = $("#retryBtn"); if (b) b.addEventListener("click", () => DS.route());
+  };
+
+  const rawApi = async function (method, url, body) {
     let res;
     try {
       res = await fetch(url, { method, headers: body ? { "Content-Type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined, credentials: "same-origin" });
@@ -60,6 +104,10 @@
       err.status = res.status; err.errors = data && data.errors; err.retryAfter = data && data.retryAfter; throw err;
     }
     return data;
+  };
+  DS.api = async function (method, url, body) {
+    netStart();
+    try { return await rawApi(method, url, body); } finally { netEnd(); }
   };
   DS.getProgress = async () => (DS.state.progress = await DS.api("GET", "/api/progress"));
 
@@ -168,6 +216,7 @@
       if (token !== DS.routeToken) return;
       if (err.status === 404) { DS.toast(err.message); return DS.go("home"); }   // e.g. an old result link that no longer exists
       DS.fail(err);
+      if (err.status !== 401) DS.retryView(err);
     }
   };
   DS.stale = (token) => token !== DS.routeToken;      // true when the user already moved to another screen

@@ -46,7 +46,7 @@
 
   /* ---------- Home ---------- */
   DS.screens.home = async function (_, token) {
-    const p = await DS.getProgress();
+    const p = await DS.loadProgress("home");
     if (DS.stale(token)) return;
     const r = p.readiness, u = state.user;
     let weakAll = null;
@@ -77,7 +77,7 @@
 
   /* ---------- Simulator menu ---------- */
   DS.screens.simulator = async function (_, token) {
-    const p = await DS.getProgress();
+    const p = await DS.loadProgress("sim");
     if (DS.stale(token)) return;
     DS.app.innerHTML = `<h2>Simulator</h2><p class="muted">Choose a scenario to practice. Each round has ${p.config.roundSize} questions with a ${p.config.questionSeconds}-second timer. Adaptive Practice picks more questions from the topics you find hard.</p>
       <div class="grid cols2 mod-grid">${MODULES.map((m) => {
@@ -212,7 +212,7 @@
       const on = !DS.soundOn(); DS.setSound(on);
       e.currentTarget.classList.toggle("on", on); e.currentTarget.setAttribute("aria-checked", String(on));
     });
-    $("#logout").addEventListener("click", async () => { if (await DS.confirm({ title: "Log out?", message: "You can log in again anytime. Your progress is saved to your account.", ok: "Log Out" })) DS.logout(); });
+    $("#logout").addEventListener("click", async () => { if (await DS.confirm({ title: "Log out?", message: "You can log in again anytime. Your progress is saved to your account.", ok: "Log Out" })) { DS.busy($("#logout"), "Logging out..."); DS.logout(); } });
     $("#phone").addEventListener("click", phoneGuide);
     const inst = $("#install");
     if (inst) inst.addEventListener("click", async () => {
@@ -225,7 +225,7 @@
 
   /* ---------- Profile ---------- */
   DS.screens.profile = async function (_, token) {
-    const p = await DS.getProgress();
+    const p = await DS.loadProgress("profile");
     if (DS.stale(token)) return;
     const u = state.user, r = p.readiness;
     DS.app.innerHTML = `
@@ -244,14 +244,14 @@
       <div class="row" style="margin-top:18px"><button class="btn-secondary" id="out" type="button">${ic("logout")} Log Out</button><button class="btn-danger" id="clear" type="button">Clear Data</button><button class="btn-danger" id="del" type="button">Delete Account</button></div>`;
     $("#edit").addEventListener("click", () => go("edit-profile"));
     $("#how").addEventListener("click", () => DS.showFormulas());
-    $("#out").addEventListener("click", async () => { if (await DS.confirm({ title: "Log out?", message: "You can log in again anytime. Your progress is saved to your account.", ok: "Log Out" })) DS.logout(); });
+    $("#out").addEventListener("click", async () => { if (await DS.confirm({ title: "Log out?", message: "You can log in again anytime. Your progress is saved to your account.", ok: "Log Out" })) { DS.busy($("#out"), "Logging out..."); DS.logout(); } });
     $("#clear").addEventListener("click", async () => {
       if (!(await DS.confirm({ title: "Clear data?", message: "This deletes all your rounds, scores, and answers, so your Driver Readiness and AI Coach start over. Your account stays.", ok: "Clear Data", danger: true }))) return;
-      try { await api("DELETE", "/api/progress"); state.progress = null; state.results = {}; DS.toast("Your progress was cleared."); DS.screens.profile(null, DS.routeToken); } catch (e) { DS.fail(e); }
+      const done = DS.busy($("#clear"), "Clearing..."); try { await api("DELETE", "/api/progress"); state.progress = null; state.results = {}; DS.toast("Your progress was cleared."); DS.screens.profile(null, DS.routeToken); } catch (e) { done(); DS.fail(e); }
     });
     $("#del").addEventListener("click", async () => {
       if (!(await DS.confirm({ title: "Delete account?", message: "This permanently deletes your account and everything linked to it. This cannot be undone.", ok: "Delete Account", danger: true }))) return;
-      try { await api("DELETE", "/api/account"); state.user = null; DS.resetSession(); go("login"); DS.toast("Your account was deleted."); } catch (e) { DS.fail(e); }
+      const done = DS.busy($("#del"), "Deleting..."); try { await api("DELETE", "/api/account"); state.user = null; DS.resetSession(); go("login"); DS.toast("Your account was deleted."); } catch (e) { done(); DS.fail(e); }
     });
   };
 })();

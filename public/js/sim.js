@@ -268,9 +268,10 @@
     const pos = r.active; r.busy = true; DS.stopTimer();
     const timeMs = timedOut ? r.seconds * 1000 : Math.round(r.seconds * 1000 - r.rem[pos]);
     $$("#opts .ans").forEach((b) => { b.disabled = true; });
+    const spinTimer = setTimeout(() => { const b = $$("#opts .ans").find((x) => x.dataset.a === choice); if (b && r.busy) b.insertAdjacentHTML("beforeend", '<span class="btn-spin ans-spin" aria-hidden="true"></span>'); }, 250);
     try {
       const out = await api("POST", "/api/quiz/" + r.id + "/answer", { position: pos, choice, timedOut, timeMs });
-      r.busy = false;
+      clearTimeout(spinTimer); r.busy = false;
       if (state.round !== r) return;
       r.res[pos] = { chosen: choice, correct: out.correct, timedOut };
       r.active = pos + 1;
@@ -283,7 +284,7 @@
       $(".actions-label").textContent = "YOUR ANSWER";
       animateScene(r.module, r.qs[pos].cat, choice, out.correct);
     } catch (err) {
-      r.busy = false;
+      clearTimeout(spinTimer); r.busy = false;
       if (state.round === r && err.status !== 401) { DS.toast(err.message); if ($("#opts")) { $("#opts").innerHTML = optionsHTML(r); startTimer(); } }
       else DS.fail(err);
     }
@@ -355,15 +356,15 @@
     $("#again").addEventListener("click", () => go("sim/" + data.module));
     $$(".review-item .explain").forEach((btn) => btn.addEventListener("click", async () => {
       const item = btn.closest(".review-item"), out = $(".explain-out", item);
-      btn.disabled = true; out.innerHTML = '<div class="explain-box muted">Thinking...</div>';
+      const done = DS.busy(btn, "Explaining..."); out.innerHTML = '<div class="explain-box muted">Thinking<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>';
       try {
         const res = await api("POST", "/api/quiz/" + id + "/explain", { position: Number(item.dataset.pos) });
         const box = document.createElement("div"), label = document.createElement("div"), text = document.createElement("div");
         box.className = "explain-box"; label.className = "pill " + (res.source === "ai" ? "ai" : "warn");
         label.textContent = res.source === "ai" ? "AI explanation" : "Offline explanation (AI not connected)";
         text.style.marginTop = "6px"; text.textContent = res.text;          // textContent: AI output is never inserted as HTML
-        box.append(label, text); out.replaceChildren(box);
-      } catch (err) { out.innerHTML = ""; btn.disabled = false; DS.fail(err); }
+        box.append(label, text); out.replaceChildren(box); done(); btn.disabled = true;
+      } catch (err) { out.innerHTML = ""; done(); DS.fail(err); }
     }));
   };
 })();

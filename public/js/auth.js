@@ -90,11 +90,12 @@
       e.preventDefault();
       const username = $("#username").value.trim(), password = $("#password").value;
       if (!username || !password) { $("#formError").textContent = "Please enter your username and password."; return; }
-      const btn = $("#submit"); btn.disabled = true; $("#formError").textContent = "";
+      const btn = $("#submit"); const done = DS.busy(btn, "Logging in..."); $("#formError").textContent = "";
       try {
         const out = await api("POST", "/api/auth/login", { username, password });
         stopTimer(); DS.resetSession(); DS.markVisited(); state.user = out.user; go("home");
       } catch (err) {
+        done();
         if (err.status === 429 && err.retryAfter) { $("#password").value = ""; startLock(username, err.retryAfter); return; }
         $("#formError").textContent = err.message; btn.disabled = false; $("#password").select();
       }
@@ -181,7 +182,7 @@
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (f.btn.disabled) return;
-      f.btn.disabled = true; $("#formError").textContent = "";
+      const done = DS.busy(f.btn, "Creating account..."); $("#formError").textContent = "";
       try {
         const out = await api("POST", "/api/auth/signup", {
           firstName: clean(f.first.value), lastName: clean(f.last.value), username: f.user.value.trim(),
@@ -189,6 +190,7 @@
         });
         DS.resetSession(); DS.markVisited(); state.user = out.user; go("home");
       } catch (err) {
+        done();
         if (err.errors) Object.entries(err.errors).forEach(([k, v]) => {
           setErr(k, v);
           if (srvInput[k]) srv[k] = { msg: v, val: srvInput[k].value.trim().toLowerCase() };
@@ -220,9 +222,9 @@
         e.preventDefault();
         const v = $("#username").value.trim();
         if (!v) { $("#formError").textContent = "Please enter your username."; return; }
-        $("#next").disabled = true; $("#formError").textContent = "";
+        const done = DS.busy($("#next"), "Please wait..."); $("#formError").textContent = "";
         try { const out = await api("POST", "/api/auth/forgot/question", { username: v }); username = v; step2(out.question); }
-        catch (err) { $("#formError").textContent = err.message; $("#next").disabled = false; }
+        catch (err) { done(); $("#formError").textContent = err.message; }
       });
       $("#username").focus();
     }
@@ -260,11 +262,12 @@
       f.addEventListener("submit", async (e) => {
         e.preventDefault();
         if (btn.disabled) return;
-        btn.disabled = true; $("#formError").textContent = "";
+        const finish = DS.busy(btn, "Resetting password..."); $("#formError").textContent = "";
         try {
           await api("POST", "/api/auth/forgot/reset", { username, answer: clean(ans.value), newPassword: pw.value, confirmPassword: cpw.value });
           done();
         } catch (err) {
+          finish();
           if (err.errors) Object.entries(err.errors).forEach(([k, v]) => setErr(k, v));
           $("#formError").textContent = err.errors ? "" : err.message;
           refresh();
@@ -331,15 +334,15 @@
       if (ans.length < 2) { setErr("securityAnswer", "Your answer must be at least 2 characters."); bad = true; }
       if (!cur) { setErr("currentPassword", "Enter your current password to confirm."); bad = true; }
       if (bad) return;
-      $("#secSave").disabled = true; $("#secError").textContent = "";
+      const secDone = DS.busy($("#secSave"), "Saving..."); $("#secError").textContent = "";
       try {
         const out = await api("PATCH", "/api/profile/security", { securityQuestion: q, securityAnswer: ans, currentPassword: cur });
         $("#secState").textContent = "Current question: " + out.question; $("#securityAnswer").value = ""; $("#currentPassword").value = "";
         $("#aCount").textContent = "0/" + LIMITS.answer; DS.toast("Security question saved.");
       } catch (err) {
-        if (err.errors) Object.entries(err.errors).forEach(([k, v]) => setErr(k, v)); else if (err.status === 401) return DS.fail(err); else $("#secError").textContent = err.message;
+        if (err.errors) Object.entries(err.errors).forEach(([k, v]) => setErr(k, v)); else if (err.status === 401) { secDone(); return DS.fail(err); } else $("#secError").textContent = err.message;
       }
-      $("#secSave").disabled = false;
+      secDone();
     });
     $("#editForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -347,14 +350,14 @@
       setErr("firstName", NAME_RE.test(firstName) ? "" : "Use 2 to 30 letters (spaces, hyphen, period, apostrophe allowed).");
       setErr("lastName", NAME_RE.test(lastName) ? "" : "Use 2 to 30 letters (spaces, hyphen, period, apostrophe allowed).");
       if (!NAME_RE.test(firstName) || !NAME_RE.test(lastName)) return;
-      $("#save").disabled = true;
+      const saveDone = DS.busy($("#save"), "Saving...");
       try {
         const out = await api("PATCH", "/api/profile", { firstName, lastName });
         DS.markVisited(); state.user = out.user; DS.toast("Profile updated."); go("profile");
       } catch (err) {
+        saveDone();
         if (err.errors) Object.entries(err.errors).forEach(([k, v]) => setErr(k, v));
         else if (err.status === 401) return DS.fail(err); else $("#formError").textContent = err.message;
-        $("#save").disabled = false;
       }
     });
   };
