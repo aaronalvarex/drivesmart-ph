@@ -305,6 +305,7 @@ Developed by (BSIT 2B):
 - Villareal, Sherish D.
 
 Instructor: Ronalyn B. Furio
+
 Course: IT 105 - Application Development and Emerging Technologies
 
 Font: Plus Jakarta Sans (SIL Open Font License, in `public/fonts/`). AI: Google Gemini API. Hosting: Vercel. Database online: TiDB Cloud Starter.
