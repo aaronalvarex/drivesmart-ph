@@ -39,7 +39,8 @@ Open the link on any phone, tablet, or computer. Nothing to install. Create an a
 13. [Tests](#13-tests)
 14. [Editing questions](#14-editing-questions)
 15. [Troubleshooting](#15-troubleshooting)
-16. [Credits](#16-credits)
+16. [Original Android version (Midterm)](#16-original-android-version-midterm)
+17. [Credits](#17-credits)
 
 ## 1. Features
 
@@ -166,7 +167,8 @@ public/                What the browser loads (Vercel serves this folder directl
 test/                  coach.test.js (formulas) and api.test.js (server + database)
 docs/
   DEPLOY-VERCEL.md     Step-by-step guide for GitHub, TiDB Cloud, and Vercel
-  images/              Screenshots used in this README
+  images/              Screenshots of the web app used in this README
+  android/             Screenshots of the original Android version
 ```
 
 ## 7. Database
@@ -294,7 +296,31 @@ Add or change a question in `database/questions.json` (module, category, questio
 | AI error 503 | Google is busy. The server tries other models by itself. Wait a few minutes |
 | Phone cannot open the local page | See section 4: same Wi-Fi, correct address (not localhost), run `allow-phone-access.bat` as administrator, server still running |
 
-## 16. Credits
+## 16. Original Android version (Midterm)
+
+DriveSmart PH was first made as an **Android application** for the Midterm (Java in Android Studio, minimum Android 7.0 / API 24). This web application is its conversion. It keeps the purpose and the main functions of the Android app and adds online accounts, a database, and AI features.
+
+| | Android (Midterm) | Web (Final) |
+|---|---|---|
+| Platform | Android app (APK), Java and XML layouts | Website (HTML, CSS, JavaScript) with a Node.js / Express server |
+| Screens | Activities: Splash, Username, Home, Simulator, Result, Road Signs, Traffic Rules (13 topics), Profile, Edit Profile, Settings | Single-page screens opened by the browser address, same sections plus FAQ |
+| Simulators | Traffic Light, Pedestrian Crossing, Right-of-Way, Lane Use; 10 questions per game, no timer | The same four, 10 questions per round with a 20-second timer, review, and scenes that follow each question |
+| Data | On the phone only (SharedPreferences): name, sound setting, best scores | MySQL database: accounts and progress on every device |
+| Account | Name only, no password | Sign-up, login, forgot password, profile, clear data, delete account |
+| AI | None | Adaptive Practice, AI Coach, AI Explanation, Ask DriveSmart |
+| How to open | Install the APK | Open the link; optional Add to Home screen |
+
+### Screenshots of the Android version
+
+| Splash | Username | Home | Simulator menu | Simulator question |
+|---|---|---|---|---|
+| ![Splash](docs/android/01-splash.png) | ![Username](docs/android/02-username.png) | ![Home](docs/android/03-home.png) | ![Simulator menu](docs/android/04-simulator.png) | ![Simulator question](docs/android/05-simulator-question.png) |
+
+| Result | Road Signs | Traffic Rules | Profile | Settings |
+|---|---|---|---|---|
+| ![Result](docs/android/06-result.png) | ![Road Signs](docs/android/07-road-signs.png) | ![Traffic Rules](docs/android/08-traffic-rules.png) | ![Profile](docs/android/09-profile.png) | ![Settings](docs/android/10-settings.png) |
+
+## 17. Credits
 
 Developed by (BSIT 2B):
 
@@ -305,7 +331,6 @@ Developed by (BSIT 2B):
 - Villareal, Sherish D.
 
 Instructor: Ronalyn B. Furio
-
 Course: IT 105 - Application Development and Emerging Technologies
 
 Font: Plus Jakarta Sans (SIL Open Font License, in `public/fonts/`). AI: Google Gemini API. Hosting: Vercel. Database online: TiDB Cloud Starter.
