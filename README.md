@@ -306,7 +306,7 @@ DriveSmart PH was first made as an **Android application** for the Midterm (Java
 | Screens | Activities: Splash, Username, Home, Simulator, Result, Road Signs, Traffic Rules (13 topics), Profile, Edit Profile, Settings | Single-page screens opened by the browser address, same sections plus FAQ |
 | Simulators | Traffic Light, Pedestrian Crossing, Right-of-Way, Lane Use; 10 questions per game, no timer | The same four, 10 questions per round with a 20-second timer, review, and scenes that follow each question |
 | Data | On the phone only (SharedPreferences): name, sound setting, best scores | MySQL database: accounts and progress on every device |
-| Account | Name only, no password | Sign-up, login, forgot password, profile, clear data, delete account |
+| Account | Username only (saved on the phone), no password; Edit Profile, Clear Data, Sign Out | Sign-up, login, forgot password, profile, clear data, delete account |
 | AI | None | Adaptive Practice, AI Coach, AI Explanation, Ask DriveSmart |
 | How to open | Install the APK | Open the link; optional Add to Home screen |
 
